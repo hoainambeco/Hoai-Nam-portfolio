@@ -77,3 +77,22 @@ export const MoonIcon = (p) => (
     <path d="M13.4 9.6A5.8 5.8 0 0 1 6.4 2.6a5.9 5.9 0 1 0 7 7Z" />
   </svg>
 );
+
+export const ArrowRightIcon = (p) => (
+  <svg {...base} width="14" height="14" {...p}>
+    <path d="M3 8h10M9.5 4.5 13 8l-3.5 3.5" />
+  </svg>
+);
+
+export const ReplayIcon = (p) => (
+  <svg {...base} width="14" height="14" {...p}>
+    <path d="M2.6 8a5.4 5.4 0 1 0 1.4-3.6L2.6 5.8" />
+    <path d="M2.6 2.8v3h3" />
+  </svg>
+);
+
+export const ChevronDownIcon = (p) => (
+  <svg {...base} width="12" height="12" {...p}>
+    <path d="m3 6 5 5 5-5" />
+  </svg>
+);

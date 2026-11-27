@@ -83,13 +83,14 @@ button {
   text-decoration: none;
 }
 .btn--primary {
-  background: var(--accent-soft);
-  border-color: var(--accent-line);
-  color: var(--accent);
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #ffffff;
 }
 .btn--primary:hover {
-  background: color-mix(in srgb, var(--accent) 20%, transparent);
-  color: var(--accent);
+  background: #085a60;
+  border-color: #085a60;
+  color: #ffffff;
 }
 
 .cv-page {

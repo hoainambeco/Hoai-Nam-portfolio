@@ -56,20 +56,37 @@ export function useScrolledPast(px) {
  * `ids` must be a stable array — define it at module level.
  */
 export function useActiveSection(ids) {
-  const [active, setActive] = useState(null);
+  const [active, setActive] = useState(ids[0] ?? null);
 
   useEffect(() => {
     const elements = ids.map((id) => document.getElementById(id)).filter(Boolean);
-    const observer = new IntersectionObserver(
-      (entries) => {
-        for (const entry of entries) {
-          if (entry.isIntersecting) setActive(entry.target.id);
+    if (elements.length === 0) return undefined;
+
+    const update = () => {
+      const doc = document.documentElement;
+      const atBottom = window.innerHeight + window.scrollY >= doc.scrollHeight - 24;
+      if (atBottom) {
+        setActive(elements[elements.length - 1].id);
+        return;
+      }
+
+      const probe = window.innerHeight * 0.34;
+      let current = elements[0].id;
+      for (const el of elements) {
+        if (el.getBoundingClientRect().top <= probe) {
+          current = el.id;
         }
-      },
-      { rootMargin: '-45% 0px -50% 0px' },
-    );
-    elements.forEach((el) => observer.observe(el));
-    return () => observer.disconnect();
+      }
+      setActive(current);
+    };
+
+    update();
+    window.addEventListener('scroll', update, { passive: true });
+    window.addEventListener('resize', update, { passive: true });
+    return () => {
+      window.removeEventListener('scroll', update);
+      window.removeEventListener('resize', update);
+    };
   }, [ids]);
 
   return active;

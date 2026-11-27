@@ -1,0 +1,369 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-11-27T17:05:00Z",
+  "title": "Design System: Architectural Engineering Atlas",
+  "extensions": {
+    "colorMeta": {
+      "drafting-paper": {
+        "role": "neutral",
+        "displayName": "Drafting Paper",
+        "canonical": "#f3f1ec",
+        "tonalRamp": ["#24221e", "#46423a", "#6b665b", "#928c7f", "#b8b2a5", "#d9d4c9", "#ebe8e0", "#f3f1ec"]
+      },
+      "vellum-surface": {
+        "role": "neutral",
+        "displayName": "Vellum Surface",
+        "canonical": "#faf9f6",
+        "tonalRamp": ["#262522", "#484640", "#6e6b62", "#959288", "#bcb8ae", "#dedbd2", "#f0eee8", "#faf9f6"]
+      },
+      "vellum-recessed": {
+        "role": "neutral",
+        "displayName": "Vellum Recessed",
+        "canonical": "#eae6dd",
+        "tonalRamp": ["#23201b", "#444037", "#686256", "#8e8779", "#b3ac9e", "#d2ccc0", "#e3dfd4", "#eae6dd"]
+      },
+      "archival-ink": {
+        "role": "neutral",
+        "displayName": "Archival Ink",
+        "canonical": "#161b22",
+        "tonalRamp": ["#161b22", "#27303c", "#3c495b", "#56667c", "#76869b", "#9ba8b8", "#c4ccd6", "#eaeef2"]
+      },
+      "slate-ink": {
+        "role": "neutral",
+        "displayName": "Slate Ink",
+        "canonical": "#3f4a56",
+        "tonalRamp": ["#1c2228", "#2d3640", "#3f4a56", "#586573", "#778492", "#9aa5b1", "#c2c9d1", "#e9ecef"]
+      },
+      "graphite-muted": {
+        "role": "neutral",
+        "displayName": "Graphite Muted",
+        "canonical": "#5b6673",
+        "tonalRamp": ["#22272c", "#384049", "#4b5561", "#5b6673", "#798491", "#9ba4af", "#c2c8d0", "#e8ebee"]
+      },
+      "hairline-rule": {
+        "role": "neutral",
+        "displayName": "Hairline Rule",
+        "canonical": "#d6d2c7",
+        "tonalRamp": ["#25231e", "#454239", "#656054", "#888274", "#aba596", "#c6c1b4", "#d6d2c7", "#efede7"]
+      },
+      "hairline-rule-strong": {
+        "role": "neutral",
+        "displayName": "Hairline Rule Strong",
+        "canonical": "#b5afa0",
+        "tonalRamp": ["#23211c", "#423e35", "#625c50", "#827b6c", "#9e9788", "#b5afa0", "#d4d0c5", "#eceae3"]
+      },
+      "prussian-cobalt": {
+        "role": "primary",
+        "displayName": "Prussian Cobalt",
+        "canonical": "#1a4b8c",
+        "tonalRamp": ["#0b1e38", "#123462", "#1a4b8c", "#2d64ad", "#4a80c7", "#74a1dc", "#abc6eb", "#e5ecf6"]
+      },
+      "prussian-cobalt-hover": {
+        "role": "primary",
+        "displayName": "Prussian Cobalt Hover",
+        "canonical": "#12386b",
+        "tonalRamp": ["#081931", "#0d2950", "#12386b", "#22508e", "#3d6dad", "#6791c9", "#9fbbe0", "#dce6f4"]
+      },
+      "cobalt-wash": {
+        "role": "primary",
+        "displayName": "Cobalt Wash",
+        "canonical": "#e5ecf6",
+        "tonalRamp": ["#162233", "#293e5c", "#3f5d87", "#5c7eae", "#82a1cc", "#aec4e2", "#cfddf0", "#e5ecf6"]
+      },
+      "on-cobalt": {
+        "role": "primary",
+        "displayName": "On Cobalt",
+        "canonical": "#ffffff",
+        "tonalRamp": ["#242629", "#45484d", "#686c73", "#8d9299", "#b3b7bd", "#d4d7db", "#ededf0", "#ffffff"]
+      },
+      "drafting-copper": {
+        "role": "secondary",
+        "displayName": "Drafting Copper",
+        "canonical": "#b5542b",
+        "tonalRamp": ["#3a190c", "#642c15", "#8f3f1e", "#b5542b", "#cf734b", "#e19776", "#efc1ac", "#f5e9e3"]
+      },
+      "copper-wash": {
+        "role": "secondary",
+        "displayName": "Copper Wash",
+        "canonical": "#f5e9e3",
+        "tonalRamp": ["#332018", "#57382b", "#7d5342", "#a2725e", "#c39784", "#ddb9aa", "#ebd2c7", "#f5e9e3"]
+      },
+      "status-live": {
+        "role": "secondary",
+        "displayName": "Status Live",
+        "canonical": "#247a4d",
+        "tonalRamp": ["#0c2b1b", "#14472c", "#1c613d", "#247a4d", "#3a9866", "#64b689", "#9dd3b5", "#d9f0e3"]
+      },
+      "blueprint-paper": {
+        "role": "neutral",
+        "displayName": "Blueprint Paper",
+        "canonical": "#0d1218",
+        "tonalRamp": ["#0d1218", "#18212b", "#263342", "#384a5e", "#526880", "#768ba2", "#a5b5c6", "#dbe2ea"]
+      },
+      "blueprint-surface": {
+        "role": "neutral",
+        "displayName": "Blueprint Surface",
+        "canonical": "#141b24",
+        "tonalRamp": ["#141b24", "#1f2936", "#2e3c4e", "#41536a", "#5c708a", "#7f92aa", "#abb9c9", "#dee4ec"]
+      },
+      "blueprint-recessed": {
+        "role": "neutral",
+        "displayName": "Blueprint Recessed",
+        "canonical": "#10161e",
+        "tonalRamp": ["#10161e", "#1b2430", "#293647", "#3c4d63", "#566a84", "#7a8da6", "#a8b6c7", "#dce2ea"]
+      },
+      "blueprint-ink": {
+        "role": "neutral",
+        "displayName": "Blueprint Ink",
+        "canonical": "#e7e5de",
+        "tonalRamp": ["#262521", "#46443d", "#69665c", "#8f8b7f", "#b3af9f", "#cecabd", "#dfddd3", "#e7e5de"]
+      },
+      "blueprint-ink-secondary": {
+        "role": "neutral",
+        "displayName": "Blueprint Ink Secondary",
+        "canonical": "#adb7c2",
+        "tonalRamp": ["#1f2429", "#373f48", "#505c68", "#6c7a88", "#8b98a6", "#adb7c2", "#ccd3da", "#e8ecf0"]
+      },
+      "blueprint-ink-muted": {
+        "role": "neutral",
+        "displayName": "Blueprint Ink Muted",
+        "canonical": "#8c98a6",
+        "tonalRamp": ["#1b2026", "#313a44", "#495563", "#647282", "#788595", "#8c98a6", "#b6bec8", "#e1e5ea"]
+      },
+      "blueprint-rule": {
+        "role": "neutral",
+        "displayName": "Blueprint Rule",
+        "canonical": "#242e3b",
+        "tonalRamp": ["#12171e", "#1b232d", "#242e3b", "#344254", "#4c5d73", "#6e8096", "#9ba9ba", "#d5dce4"]
+      },
+      "blueprint-rule-strong": {
+        "role": "neutral",
+        "displayName": "Blueprint Rule Strong",
+        "canonical": "#374556",
+        "tonalRamp": ["#171e26", "#25303d", "#374556", "#4b5d73", "#667990", "#899aad", "#b4c0cd", "#e0e6ec"]
+      },
+      "blueprint-cobalt": {
+        "role": "primary",
+        "displayName": "Blueprint Cobalt",
+        "canonical": "#6ba4f0",
+        "tonalRamp": ["#10243e", "#1b3d69", "#285896", "#3c75be", "#5590dc", "#6ba4f0", "#9bc2f5", "#d7e7fb"]
+      },
+      "blueprint-cobalt-hover": {
+        "role": "primary",
+        "displayName": "Blueprint Cobalt Hover",
+        "canonical": "#8bb9f5",
+        "tonalRamp": ["#122640", "#1f416e", "#305f9d", "#487ec5", "#679be1", "#8bb9f5", "#b2d2f9", "#e0edfc"]
+      },
+      "blueprint-cobalt-wash": {
+        "role": "primary",
+        "displayName": "Blueprint Cobalt Wash",
+        "canonical": "#162942",
+        "tonalRamp": ["#0c1726", "#162942", "#223f66", "#335b90", "#4d7bb6", "#749dd1", "#a7c3e6", "#dce8f7"]
+      },
+      "on-blueprint-cobalt": {
+        "role": "primary",
+        "displayName": "On Blueprint Cobalt",
+        "canonical": "#09192e",
+        "tonalRamp": ["#09192e", "#142e50", "#224675", "#35629c", "#5281bd", "#7aa3d6", "#aec8ea", "#e1ebf7"]
+      },
+      "blueprint-copper": {
+        "role": "secondary",
+        "displayName": "Blueprint Copper",
+        "canonical": "#e07b51",
+        "tonalRamp": ["#3b1b0e", "#632e18", "#8e4324", "#b85a33", "#e07b51", "#ea9a78", "#f3bfa9", "#fae5dc"]
+      },
+      "blueprint-copper-wash": {
+        "role": "secondary",
+        "displayName": "Blueprint Copper Wash",
+        "canonical": "#2e1d16",
+        "tonalRamp": ["#1a100c", "#2e1d16", "#4a2f24", "#6b4536", "#8f614e", "#b38674", "#d4b2a4", "#efe0da"]
+      },
+      "blueprint-live": {
+        "role": "secondary",
+        "displayName": "Blueprint Live",
+        "canonical": "#4cc385",
+        "tonalRamp": ["#0e2c1d", "#184c31", "#246f48", "#329662", "#4cc385", "#76d2a2", "#a8e3c4", "#dcf5e8"]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "Hero engineer identity headline (.hero__name) with nested secondary role span."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Featured architecture plate headings (.feature__name) and primary contact email display link."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Secondary project card titles (.project__name) and career timeline company headings."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Bilingual EN/VI engineering descriptions, bullet lists, and summary paragraphs capped at 48ch-66ch."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Coordinate rail items, sticky section titles, FIG. badges, tabular metrics, and stack tags."
+      }
+    },
+    "shadows": [
+      {
+        "name": "menu-popover",
+        "value": "0 10px 26px rgba(15, 23, 42, 0.14)",
+        "purpose": "Used exclusively on the expanded CV PDF/preview dropdown panel (.cv-menu__panel)."
+      },
+      {
+        "name": "rail-active-indicator",
+        "value": "inset -2px 0 0 var(--accent)",
+        "purpose": "Crisp 2px inner accent bar marking the active section on the desktop coordinate rail."
+      },
+      {
+        "name": "tab-active-indicator",
+        "value": "inset 0 -2px 0 var(--accent)",
+        "purpose": "Crisp 2px bottom accent bar marking the selected plate tab (FIG. 01-FIG. 03)."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease-draft",
+        "value": "cubic-bezier(0.2, 0, 0, 1)",
+        "purpose": "Precision drafting easing curve shared across all 160ms interactive control and node transitions."
+      },
+      {
+        "name": "duration-draft",
+        "value": "160ms",
+        "purpose": "Standard transition duration for hover, border, color, and caret rotation states."
+      },
+      {
+        "name": "flow-dot-cycle",
+        "value": "1.6s",
+        "purpose": "SMIL animateMotion duration for IntersectionObserver-triggered architecture flow particles (hidden under prefers-reduced-motion)."
+      }
+    ],
+    "breakpoints": [
+      { "name": "two-col-collapse", "value": "1120px", "purpose": "Collapses hero spread and two-column section grid to single column; unpins sticky section titles." },
+      { "name": "rail-horizontal", "value": "1023px", "purpose": "Converts left 52px coordinate rail into a sticky horizontal scrollable top strip." },
+      { "name": "grid-stack", "value": "900px", "purpose": "Stacks secondary projects, skills, principles, and contact grids to 1fr; flips hero plate metrics below canvas." },
+      { "name": "diagram-stacked", "value": "820px", "purpose": "Switches deep-dive architecture diagrams to stacked step cards with toggle to scrollable SVG." },
+      { "name": "compact-mobile", "value": "640px", "purpose": "Converts rail to 5-col grid, replaces hero SVG with 2-col interactive node buttons, and hides header location/status." }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Primary Cobalt CTA used in the hero spread to jump directly to featured system architectures.",
+      "html": "<a class=\"ds-btn ds-btn-primary\" href=\"#work\"><span>Explore systems</span><svg width=\"14\" height=\"14\" viewBox=\"0 0 16 16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.4\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M3 8h10M9.5 4.5 13 8l-3.5 3.5\"/></svg></a>",
+      "css": ".ds-btn { display: inline-flex; align-items: center; gap: 8px; height: 40px; padding: 0 16px; font-family: 'Be Vietnam Pro', ui-sans-serif, system-ui, sans-serif; font-size: 0.875rem; font-weight: 500; white-space: nowrap; text-decoration: none; border-radius: 3px; cursor: pointer; transition: background-color 160ms cubic-bezier(0.2, 0, 0, 1), border-color 160ms cubic-bezier(0.2, 0, 0, 1), color 160ms cubic-bezier(0.2, 0, 0, 1); } .ds-btn-primary { background: var(--accent, #1a4b8c); border: 1px solid var(--accent, #1a4b8c); color: var(--on-accent, #ffffff); } .ds-btn-primary:hover { background: var(--accent-hover, #12386b); border-color: var(--accent-hover, #12386b); } .ds-btn-primary:focus-visible { outline: 2px solid var(--accent, #1a4b8c); outline-offset: 2px; }"
+    },
+    {
+      "name": "Secondary Button",
+      "kind": "button",
+      "refersTo": "button-secondary",
+      "description": "Drafting-vellum secondary action for CV preview and utility triggers like email copy.",
+      "html": "<button type=\"button\" class=\"ds-btn-secondary\">Preview CV (EN)</button>",
+      "css": ".ds-btn-secondary { display: inline-flex; align-items: center; gap: 8px; height: 40px; padding: 0 16px; font-family: 'Be Vietnam Pro', ui-sans-serif, system-ui, sans-serif; font-size: 0.875rem; font-weight: 500; white-space: nowrap; color: var(--ink, #161b22); background: var(--surface, #faf9f6); border: 1px solid var(--rule-strong, #b5afa0); border-radius: 3px; cursor: pointer; transition: background-color 160ms cubic-bezier(0.2, 0, 0, 1), border-color 160ms cubic-bezier(0.2, 0, 0, 1); } .ds-btn-secondary:hover { background: var(--surface-alt, #eae6dd); border-color: var(--ink, #161b22); } .ds-btn-secondary:focus-visible { outline: 2px solid var(--accent, #1a4b8c); outline-offset: 2px; }"
+    },
+    {
+      "name": "Language Switcher",
+      "kind": "button",
+      "refersTo": "button-compact",
+      "description": "Monospace EN/VI toggle in the persistent top margin strip highlighting the active locale.",
+      "html": "<button type=\"button\" class=\"ds-lang-switch\" aria-label=\"Switch language to Tiếng Việt\"><span data-active=\"true\">EN</span><span class=\"ds-lang-sep\" aria-hidden=\"true\">/</span><span>VI</span></button>",
+      "css": ".ds-lang-switch { display: inline-flex; align-items: center; gap: 5px; height: 34px; padding: 0 10px; border: 1px solid var(--rule, #d6d2c7); border-radius: 3px; background: var(--surface, #faf9f6); font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 0.75rem; font-weight: 500; letter-spacing: 0.04em; color: var(--ink-3, #5b6673); cursor: pointer; transition: background-color 160ms cubic-bezier(0.2, 0, 0, 1), border-color 160ms cubic-bezier(0.2, 0, 0, 1), color 160ms cubic-bezier(0.2, 0, 0, 1); } .ds-lang-switch:hover { background: var(--surface-alt, #eae6dd); border-color: var(--rule-strong, #b5afa0); color: var(--ink, #161b22); } .ds-lang-switch [data-active] { font-weight: 600; color: var(--ink, #161b22); } .ds-lang-sep { opacity: 0.45; } .ds-lang-switch:focus-visible { outline: 2px solid var(--accent, #1a4b8c); outline-offset: 2px; }"
+    },
+    {
+      "name": "Icon Button",
+      "kind": "button",
+      "refersTo": "icon-button",
+      "description": "Square 34px control used for light/dark theme switching in the top margin strip.",
+      "html": "<button type=\"button\" class=\"ds-icon-btn\" aria-label=\"Switch to dark theme\"><svg width=\"16\" height=\"16\" viewBox=\"0 0 16 16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.4\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M13.4 9.6A5.8 5.8 0 0 1 6.4 2.6a5.9 5.9 0 1 0 7 7Z\"/></svg></button>",
+      "css": ".ds-icon-btn { display: grid; place-items: center; width: 34px; height: 34px; border: 1px solid var(--rule, #d6d2c7); border-radius: 3px; background: var(--surface, #faf9f6); color: var(--ink-2, #3f4a56); cursor: pointer; transition: background-color 160ms cubic-bezier(0.2, 0, 0, 1), border-color 160ms cubic-bezier(0.2, 0, 0, 1), color 160ms cubic-bezier(0.2, 0, 0, 1); } .ds-icon-btn:hover { background: var(--surface-alt, #eae6dd); border-color: var(--rule-strong, #b5afa0); color: var(--ink, #161b22); } .ds-icon-btn:focus-visible { outline: 2px solid var(--accent, #1a4b8c); outline-offset: 2px; }"
+    },
+    {
+      "name": "Technology Tag Chip",
+      "kind": "chip",
+      "refersTo": "chip-tech",
+      "description": "Un-truncated monospace technology label kept in the DOM for instant visual scan and Cmd+F lookup.",
+      "html": "<ul class=\"ds-tags\"><li>NestJS</li><li>Kafka (Saga)</li><li>Redis Cluster</li><li>Elasticsearch</li></ul>",
+      "css": ".ds-tags { display: flex; flex-wrap: wrap; gap: 6px; padding: 0; margin: 0; list-style: none; } .ds-tags li { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 0.75rem; color: var(--ink-2, #3f4a56); padding: 3px 8px; border: 1px solid var(--rule, #d6d2c7); background: var(--surface, #faf9f6); border-radius: 2px; }"
+    },
+    {
+      "name": "Coordinate Index Rail",
+      "kind": "nav",
+      "description": "Sticky 52px vertical coordinate index dividing sections 01-05 with inset accent current-location indicators.",
+      "html": "<nav class=\"ds-rail\" aria-label=\"Atlas sections\"><a href=\"#top\" class=\"ds-rail-link\" aria-current=\"location\"><span>01 FOLIO</span></a><a href=\"#work\" class=\"ds-rail-link\"><span>02 SYSTEMS</span></a><a href=\"#experience\" class=\"ds-rail-link\"><span>03 TIMELINE</span></a></nav>",
+      "css": ".ds-rail { display: grid; grid-template-rows: repeat(3, 88px); width: 52px; border-right: 1px solid var(--rule, #d6d2c7); background: var(--surface-alt, #eae6dd); } .ds-rail-link { display: flex; align-items: center; justify-content: center; border-bottom: 1px solid var(--rule, #d6d2c7); font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 0.75rem; font-weight: 500; letter-spacing: 0.08em; color: var(--ink-3, #5b6673); text-decoration: none; transition: color 160ms cubic-bezier(0.2, 0, 0, 1), background-color 160ms cubic-bezier(0.2, 0, 0, 1); } .ds-rail-link:last-child { border-bottom: 0; } .ds-rail-link span { writing-mode: vertical-rl; transform: rotate(180deg); white-space: nowrap; } .ds-rail-link:hover { color: var(--ink, #161b22); background: var(--surface, #faf9f6); } .ds-rail-link[aria-current='location'] { color: var(--accent, #1a4b8c); font-weight: 600; background: var(--surface, #faf9f6); box-shadow: inset -2px 0 0 var(--accent, #1a4b8c); } .ds-rail-link:focus-visible { outline: 2px solid var(--accent, #1a4b8c); outline-offset: -2px; }"
+    },
+    {
+      "name": "Atlas Figure Plate",
+      "kind": "custom",
+      "refersTo": "plate-card",
+      "description": "Signature numbered schematic frame with registration crop marks, dot-matrix canvas, clickable nodes, telemetry strip, and tab switcher.",
+      "html": "<section class=\"ds-plate\" aria-label=\"Interactive System Plate\"><span class=\"ds-corner ds-tl\" aria-hidden=\"true\"></span><span class=\"ds-corner ds-tr\" aria-hidden=\"true\"></span><span class=\"ds-corner ds-bl\" aria-hidden=\"true\"></span><span class=\"ds-corner ds-br\" aria-hidden=\"true\"></span><div class=\"ds-plate-head\"><span class=\"ds-plate-fig\">FIG. 01 — SOTAAGENTS MULTI-TENANT MCP PLATFORM</span><a class=\"ds-plate-jump\" href=\"#project-sotaagents\">Inspect full build →</a></div><div class=\"ds-plate-canvas\"><div class=\"ds-plate-node ds-plate-node-selected\"><strong>2-Way MCP Bus</strong><span>Signed Manifests</span></div></div><div class=\"ds-plate-tabs\" role=\"tablist\"><button type=\"button\" role=\"tab\" aria-selected=\"true\" class=\"ds-plate-tab\"><span class=\"ds-tab-fig\">FIG. 01</span><span class=\"ds-tab-name\">SotaAgents</span></button><button type=\"button\" role=\"tab\" aria-selected=\"false\" class=\"ds-plate-tab\"><span class=\"ds-tab-fig\">FIG. 02</span><span class=\"ds-tab-name\">LLM Gateway</span></button><button type=\"button\" role=\"tab\" aria-selected=\"false\" class=\"ds-plate-tab\"><span class=\"ds-tab-fig\">FIG. 03</span><span class=\"ds-tab-name\">CareerViet</span></button></div></section>",
+      "css": ".ds-plate { position: relative; background: var(--surface, #faf9f6); border: 1px solid var(--rule-strong, #b5afa0); font-family: 'Be Vietnam Pro', ui-sans-serif, sans-serif; } .ds-corner { position: absolute; width: 10px; height: 10px; pointer-events: none; } .ds-tl { top: -5px; left: -5px; border-top: 1.5px solid var(--ink-3, #5b6673); border-left: 1.5px solid var(--ink-3, #5b6673); } .ds-tr { top: -5px; right: -5px; border-top: 1.5px solid var(--ink-3, #5b6673); border-right: 1.5px solid var(--ink-3, #5b6673); } .ds-bl { bottom: -5px; left: -5px; border-bottom: 1.5px solid var(--ink-3, #5b6673); border-left: 1.5px solid var(--ink-3, #5b6673); } .ds-br { bottom: -5px; right: -5px; border-bottom: 1.5px solid var(--ink-3, #5b6673); border-right: 1.5px solid var(--ink-3, #5b6673); } .ds-plate-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 14px; border-bottom: 1px solid var(--rule, #d6d2c7); background: var(--surface-alt, #eae6dd); } .ds-plate-fig { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 0.75rem; font-weight: 600; letter-spacing: 0.05em; color: var(--ink, #161b22); } .ds-plate-jump { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 0.75rem; font-weight: 500; color: var(--accent, #1a4b8c); text-decoration: none; } .ds-plate-jump:hover { color: var(--accent-hover, #12386b); text-decoration: underline; } .ds-plate-canvas { padding: 18px; background: radial-gradient(circle, color-mix(in srgb, var(--ink-3, #5b6673) 22%, transparent) 1px, transparent 1px) 0 0 / 18px 18px; } .ds-plate-node { display: inline-flex; flex-direction: column; gap: 2px; padding: 10px 12px; background: var(--surface, #faf9f6); border: 1.25px solid var(--rule-strong, #b5afa0); border-top: 3.5px solid var(--copper, #b5542b); border-radius: 3px; } .ds-plate-node-selected { background: var(--accent-wash, #e5ecf6); border-color: var(--accent, #1a4b8c); } .ds-plate-node strong { font-family: 'Archivo', sans-serif; font-size: 0.8125rem; color: var(--ink, #161b22); } .ds-plate-node span { font-family: 'JetBrains Mono', monospace; font-size: 0.6875rem; color: var(--ink-3, #5b6673); } .ds-plate-tabs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-top: 1px solid var(--rule, #d6d2c7); background: var(--surface-alt, #eae6dd); } .ds-plate-tab { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; padding: 9px 14px; border: 0; border-right: 1px solid var(--rule, #d6d2c7); background: transparent; text-align: left; cursor: pointer; transition: background-color 160ms cubic-bezier(0.2, 0, 0, 1); } .ds-plate-tab:last-child { border-right: 0; } .ds-plate-tab:hover { background: var(--surface, #faf9f6); } .ds-plate-tab[aria-selected='true'] { background: var(--surface, #faf9f6); box-shadow: inset 0 -2px 0 var(--accent, #1a4b8c); } .ds-tab-fig { font-family: 'JetBrains Mono', monospace; font-size: 0.75rem; color: var(--ink-3, #5b6673); } .ds-plate-tab[aria-selected='true'] .ds-tab-fig { color: var(--accent, #1a4b8c); font-weight: 600; } .ds-tab-name { font-size: 0.8125rem; font-weight: 600; color: var(--ink, #161b22); }"
+    },
+    {
+      "name": "Production Project Card",
+      "kind": "card",
+      "refersTo": "project-card",
+      "description": "Flat 0px-radius vellum card housing secondary production systems with bottom-separated disclosure and repository proof link.",
+      "html": "<article class=\"ds-project\"><div class=\"ds-project-body\"><h4 class=\"ds-project-name\">Acanet</h4><p class=\"ds-project-sub\">Adaptive Learning &amp; Exam Platform</p><p class=\"ds-project-summary\">Distributed quiz orchestration and real-time analytics across student cohorts.</p></div><div class=\"ds-project-foot\"><span class=\"ds-project-link\">github.com/hoainambeco/acanet</span></div></article>",
+      "css": ".ds-project { display: flex; flex-direction: column; justify-content: space-between; gap: 16px; padding: 18px; background: var(--surface, #faf9f6); border: 1px solid var(--rule, #d6d2c7); font-family: 'Be Vietnam Pro', ui-sans-serif, sans-serif; } .ds-project-body { display: flex; flex-direction: column; gap: 6px; } .ds-project-name { margin: 0; font-family: 'Archivo', sans-serif; font-size: 1.125rem; font-weight: 600; line-height: 1.25; color: var(--ink, #161b22); } .ds-project-sub { margin: 0; font-size: 0.875rem; color: var(--ink-2, #3f4a56); } .ds-project-summary { margin: 0; font-size: 0.875rem; line-height: 1.55; color: var(--ink-2, #3f4a56); } .ds-project-foot { padding-top: 12px; border-top: 1px solid var(--rule, #d6d2c7); } .ds-project-link { font-size: 0.875rem; font-weight: 500; color: var(--accent, #1a4b8c); border-bottom: 1px solid color-mix(in srgb, var(--accent, #1a4b8c) 45%, transparent); }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Architectural Engineering Atlas",
+    "overview": "The portfolio rejects both dark neon developer-terminal clichés and generic centered editorial resumes. Instead, it stages distributed systems and AI platform engineering as a technical drafting folio: warm archival drafting paper in light mode paired with deep night-blueprint slate in dark mode, structured by 1px hairline grids, a sticky numbered coordinate rail (01 FOLIO through 05 CONTACT), and interactive numbered architecture plates (FIG. 01–FIG. 03) framed by registration crop marks.\n\nEvery surface is engineered for high-signal technical verification without visual clutter. Display titles in Archivo, bilingual Vietnamese/English prose in Be Vietnam Pro, and coordinate indices and tabular telemetry in JetBrains Mono work together on crisp tonal steps rather than drop shadows or decorative gradients. Motion is limited to purposeful 160ms drafting state shifts and IntersectionObserver-triggered SVG flow dots that disappear under prefers-reduced-motion.",
+    "keyCharacteristics": [
+      "Dual-polarity drafting palette: Warm archival vellum (#f3f1ec ground, #faf9f6 plate surface) by default, inverting cleanly to deep blueprint slate (#0d1218 ground, #141b24 plate surface) via [data-theme='dark'] before first paint.",
+      "Numbered system plates: Interactive FIG. 01–FIG. 03 schematics with 10px x 10px registration crop marks, dot-matrix canvas grids, clickable SVG nodes, and live specification inspectors.",
+      "Hairline structural rhythm: 1px rules and tonal surface alternation replace elevation shadows across cards, metric strips, and section dividers.",
+      "Bilingual EN/VI parity: Self-hosted Archivo, Be Vietnam Pro, and JetBrains Mono subsets (vietnamese, latin-ext, latin) ensure crisp Vietnamese diacritics across UI chrome, SVG diagrams, and ATS PDFs.",
+      "Confirmed visual rejections: No neon glows, glassmorphic cards, floating orbs, animated gradient text, or hidden-behind-hover skill tags."
+    ],
+    "rules": [
+      {
+        "name": "The Signal-over-Decoration Rule",
+        "body": "Prussian cobalt signals primary actions, selection, and verified links; drafting copper signals active system buses, failover paths, and animated data flow. Neither accent is used as decorative page chrome.",
+        "section": "colors"
+      },
+      {
+        "name": "The Dual-Polarity Blueprint Rule",
+        "body": "Every semantic color variable in :root maps 1:1 to an explicit night-blueprint counterpart in :root[data-theme='dark'] without relying on CSS filter inversions.",
+        "section": "colors"
+      },
+      {
+        "name": "The Diacritic Parity Rule",
+        "body": "Headings, UI buttons, SVG labels, and body copy must remain legible and balanced in both English and Vietnamese without line-height clipping or fallback font substitution.",
+        "section": "typography"
+      },
+      {
+        "name": "The Tabular Telemetry Rule",
+        "body": "All date ranges, figure numbers, and quantitative KPI metrics (--font-mono, font-variant-numeric: tabular-nums) align vertically across strips and timelines.",
+        "section": "typography"
+      },
+      {
+        "name": "The Hairline Partition Rule",
+        "body": "Adjacent cards, metric cells, and diagram panels share or butt against 1px --rule borders rather than floating on drop shadows; elevation shadows are reserved strictly for transient overlaid menus.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "Do preserve the 1px --rule / --rule-strong structural hairline grid and tonal surface hierarchy (--paper -> --surface -> --surface-alt) across all new sections and cards.",
+      "Do use JetBrains Mono with font-variant-numeric: tabular-nums for figure indices (FIG. 01), coordinate rail anchors, date spans, and telemetry readouts.",
+      "Do supply complete English and Vietnamese copy (src/data/profile.js, src/data/profile.vi.js, src/data/ui.js) and verify diacritic clearance in Archivo and Be Vietnam Pro.",
+      "Do keep every interactive SVG diagram keyboard-navigable (role=\"button\", tabIndex={0}, aria-pressed), paired with an aria-live=\"polite\" inspector and a mobile stacked fallback below 820px.",
+      "Do render all technology tags directly in the DOM rather than hiding them behind \"Show more\" truncation, preserving Cmd+F findability for technical reviewers."
+    ],
+    "donts": [
+      "Don't introduce drop shadows, glassmorphic floating cards, neon glows, or decorative gradients onto flat vellum/blueprint plates.",
+      "Don't omit registration crop marks (.plate__corner) on numbered FIG. architecture plates or apply rounded pill corners (> 4px) to structural containers.",
+      "Don't use drafting copper (--copper) for generic buttons or links; reserve it for critical system buses, 429 failover hot paths, flow animations, and awards.",
+      "Don't run continuous looping animations or ignore @media (prefers-reduced-motion: reduce) on SVG flow particles and 160ms transitions.",
+      "Don't alter /cv.html or /cv-vi.html print layout rules when extending the web atlas tokens."
+    ]
+  }
+}

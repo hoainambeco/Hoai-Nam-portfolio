@@ -5,7 +5,7 @@
 export const VI = {
   profile: {
     intro:
-      'Software & AI Platform Engineer tại Hà Nội. Tôi thiết kế các hệ thống phân tán chịu tải cao với NestJS microservices, Kafka, Redis Cluster và Elasticsearch, đồng thời xây dựng hạ tầng AI Agent thực chiến — MCP server, LLM gateway đa nhà cung cấp và hybrid RAG — làm chủ sản phẩm đầu cuối qua React/Next.js và AWS.',
+      'Software & AI Platform Engineer tại Hà Nội. Tôi thiết kế hệ thống phân tán NestJS & Kafka chịu tải cao và hạ tầng AI Agent đa tenant (MCP, LLM gateway, hybrid RAG) từ kiến trúc đến production.',
     focus: 'Hệ thống phân tán, AI Agent & Microservices',
     role: 'Software & AI Platform Engineer',
     tagline: 'Software Engineering · Hệ thống phân tán · Hạ tầng AI Agent · Full-Stack',
@@ -76,6 +76,11 @@ export const VI = {
       role: 'Software & AI Platform Engineer',
       summary:
         'Nền tảng AI workspace đa tenant phục vụ hơn 10 doanh nghiệp — hợp nhất Claude, GPT và Gemini với hybrid RAG, hệ sinh thái app cài thêm trên backend riêng và hạ tầng công cụ MCP hai chiều.',
+      metrics: [
+        { value: '10+ tổ chức', label: 'Cô lập đa tenant & đối soát' },
+        { value: 'MCP 2 chiều', label: 'Kết nối tool vào & ra' },
+        { value: '60s HMAC', label: 'Ticket nhúng dùng một lần' },
+      ],
       highlights: [
         {
           title: 'Chat đa model',
@@ -118,10 +123,16 @@ export const VI = {
       ],
     },
     'llm-gateway': {
+      org: 'Mã nguồn mở',
       sub: 'LLM Gateway đa nhà cung cấp mã nguồn mở',
       role: 'Tác giả & Maintainer (Open-Source)',
       summary:
         'Gateway NestJS + Fastify tự host cung cấp endpoint chuẩn OpenAI, Anthropic và Gemini đứng trước nhiều nhà cung cấp LLM, tích hợp định tuyến regex, tự động failover và điều phối hạn mức đa tài khoản.',
+      metrics: [
+        { value: '4 nhà cung cấp', label: 'OpenAI, Claude, Gemini & Copilot' },
+        { value: 'Cache <1ms', label: 'Xác thực RBAC key trên RAM' },
+        { value: 'Failover 429', label: 'Cooldown & xoay vòng OAuth pool' },
+      ],
       bullets: [
         'Kiến trúc hoá proxy gateway trên NestJS + Fastify hợp nhất 4 nhà cung cấp LLM (OpenAI, Anthropic Claude, Google Gemini, GitHub Copilot) sau chuẩn API OpenAI, Anthropic, Gemini kèm định tuyến regex và tự động phát hiện model.',
         'Xây dựng credential pool chịu lỗi: điều phối round-robin, sticky, cache-first, tự động làm mới OAuth/token, cooldown khi gặp 429, chuỗi failover liên nhà cung cấp và khôi phục thought-signature trên RAM cho các model suy luận.',
@@ -134,6 +145,11 @@ export const VI = {
       role: 'Backend Engineer',
       summary:
         'Phân rã hệ thống PHP monolith lưu lượng lớn sang hơn 12 NestJS microservices hướng sự kiện, phục vụ hơn 5 triệu ứng viên, 25.000+ doanh nghiệp và 2 triệu+ tin tuyển dụng & lượt ứng tuyển mỗi năm.',
+      metrics: [
+        { value: '12+ services', label: 'Tách miền phía sau Kong Gateway' },
+        { value: 'Nhanh hơn ~35%', label: 'Truy vấn p95 trên Elasticsearch' },
+        { value: 'Giảm ~40% đọc', label: 'Giảm tải DB chính qua Redis Cluster' },
+      ],
       bullets: [
         'Phân rã hệ thống PHP monolith sang 12+ NestJS microservices độc lập theo miền nghiệp vụ phía sau Kong Gateway, phục vụ 5M+ ứng viên, 25K+ doanh nghiệp và 2M+ tin & lượt ứng tuyển mỗi năm.',
         'Điều phối giao dịch phân tán bằng Kafka + Saga pattern qua PostgreSQL, MongoDB và Oracle PL/SQL, bảo toàn tính nhất quán dữ liệu ở mức ghi đồng thời cao mà không gây khoá chéo DB.',
@@ -178,6 +194,9 @@ export const VI = {
   experience: {
     sotatek: {
       role: 'Software & AI Platform Engineer',
+      projectLabel: 'Kiến trúc SotaAgents',
+      summary:
+        'Làm chủ hạ tầng AI Agent đa tenant (SotaAgents) cho 10+ doanh nghiệp — MCP server hai chiều, sandbox app theo manifest, sổ cái credit theo lượt và các hệ thống NestJS/React cho khách hàng Nhật Bản.',
       bullets: [
         'Làm chủ kiến trúc nền tảng AI & Agent cho SotaAgents phục vụ 10+ tổ chức doanh nghiệp — thiết kế MCP server hai chiều, danh mục công cụ động từ app và hệ thống tính phí credit theo lượt.',
         'Thiết lập biên bảo mật đa tenant theo mô hình zero-trust trên các app backend độc lập, kết hợp cấp quyền theo manifest, RBAC cấp workspace và quản trị vòng đời dữ liệu đạt chuẩn kiểm toán.',
@@ -187,6 +206,9 @@ export const VI = {
     igbsoft: {
       role: 'Backend Engineer',
       note: 'Hợp đồng dự án',
+      projectLabel: 'Chuyển đổi CareerViet',
+      summary:
+        'Dẫn dắt quá trình chuyển đổi CareerViet từ PHP monolith sang 12+ NestJS microservices sau Kong Gateway — giảm ~35% độ trễ tìm kiếm p95 và ~40% tải đọc DB chính.',
       bullets: [
         'Dẫn dắt quá trình chuyển đổi (strangler-fig) hệ thống PHP monolith của CareerViet sang 12+ NestJS microservices độc lập phía sau Kong Gateway, tách biệt chu kỳ triển khai giữa các nhóm miền nghiệp vụ.',
         'Hiện đại hoá hạ tầng nhất quán dữ liệu và tìm kiếm qua Kafka Saga, Elasticsearch và Redis Cluster — giảm ~35% độ trễ tìm kiếm p95 và ~40% tải đọc trên cơ sở dữ liệu chính.',
@@ -195,6 +217,9 @@ export const VI = {
     dath: {
       role: 'Full-Stack & Blockchain Engineer',
       note: 'Hợp đồng dự án',
+      projectLabel: 'Hệ thống Acanet',
+      summary:
+        'Phụ trách đầu cuối backend chịu tải cao và smart contract cho SocialFi & Telegram MiniApp Acanet trên BNB Chain và Aptos/Movement — đạt giải Á quân Movement Olympus Hackathon.',
       bullets: [
         'Phụ trách đầu cuối mảng backend chịu tải cao và smart contract cho hệ sinh thái SocialFi & Telegram MiniApp của Acanet, đạt giải Á quân toàn cầu tại Movement Olympus Hackathon.',
         'Xây dựng hạ tầng phân phối phần thưởng đa chuỗi trên BNB Chain (Solidity) và Aptos/Movement (Move), kết hợp hàng đợi trả thưởng Bull/Redis chống trùng lặp với cơ chế nhận thưởng Merkle-proof tiết kiệm gas.',
@@ -202,6 +227,9 @@ export const VI = {
     },
     bytesoft: {
       role: 'Backend Engineer',
+      projectLabel: 'BOffice & Bvote',
+      summary:
+        'Xây dựng backend ERP đa phân hệ (BOffice) và hệ thống bỏ phiếu cổ đông trực tuyến thời gian thực (Bvote) với NestJS, Node.js, MySQL, MongoDB, Redis và GitLab CI/CD.',
       bullets: [
         'Xây dựng và mở rộng backend ERP đa phân hệ (BOffice — tuyển dụng, chấm công, tài liệu) và hệ thống bỏ phiếu cổ đông trực tuyến thời gian thực (Bvote) trên NestJS, Node.js, MySQL, MongoDB và Redis.',
         'Chuẩn hoá hợp đồng API REST, GraphQL và Socket.io/WebSocket song song với quy trình Docker, Nginx và GitLab CI/CD, rút ngắn chu kỳ phát hành và nâng cao độ ổn định vận hành.',

@@ -18,6 +18,8 @@ const CV = {
   },
 };
 
+export const CV_LINKS = CV;
+
 const vnPeriod = (period) => period.replace('Present', 'nay');
 
 const merge = (list, overrides, key = 'id') =>

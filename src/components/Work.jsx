@@ -2,6 +2,7 @@ import CareerVietDiagram from './CareerVietDiagram';
 import { AwardIcon, ExternalIcon, GithubIcon } from './Icons';
 import LlmGatewayDiagram from './LlmGatewayDiagram';
 import Section from './Section';
+import TagList from './TagList';
 import { useI18n } from '../lib/i18n';
 import SotaAgentsDiagram from './SotaAgentsDiagram';
 
@@ -11,6 +12,11 @@ const DIAGRAMS = {
   careerviet: CareerVietDiagram,
 };
 
+const FIG_NO = {
+  sotaagents: 'FIG. 01',
+  'llm-gateway': 'FIG. 02',
+  careerviet: 'FIG. 03',
+};
 
 const GITHUB = /^https?:\/\/github\.com\//;
 const hostOf = (url) => url.replace(/^https?:\/\//, '').replace(/\/$/, '');
@@ -20,7 +26,7 @@ function SiteLink({ href }) {
   if (!href) return null;
   const isRepo = GITHUB.test(href);
   return (
-    <a className="text-link" href={href} target="_blank" rel="noreferrer">
+    <a className="text-link text-link--proof" href={href} target="_blank" rel="noreferrer">
       {isRepo && <GithubIcon />}
       {isRepo ? hostOf(href).replace('github.com/', '') : hostOf(href)}
       <ExternalIcon />
@@ -41,44 +47,62 @@ function List({ items, className, label }) {
 function Feature({ project: p }) {
   const { t } = useI18n();
   const Diagram = DIAGRAMS[p.id];
+  const fig = FIG_NO[p.id];
   const headingId = `project-${p.id}`;
 
   return (
     <article className="feature" aria-labelledby={headingId}>
       <header className="feature__head">
-        <h3 id={headingId} className="feature__name">
-          {p.name}
-        </h3>
+        <div className="feature__title-row">
+          {fig && <span className="feature__fig">{fig}</span>}
+          <h3 id={headingId} className="feature__name">
+            {p.name}
+          </h3>
+        </div>
         <p className="feature__sub">{p.sub}</p>
         <p className="feature__meta">
+          {p.org && <span>{p.org}</span>}
           <span>{p.role}</span>
-          <span>{p.period}</span>
+          <span className="feature__period">{p.period}</span>
         </p>
         <SiteLink href={p.link} />
       </header>
 
-      <p className="feature__summary">{p.summary}</p>
+      <div className="feature__overview">
+        <p className="feature__summary">{p.summary}</p>
+        {p.metrics && (
+          <dl className="feature__metrics">
+            {p.metrics.map((m) => (
+              <div key={m.label}>
+                <dt>{m.label}</dt>
+                <dd>{m.value}</dd>
+              </div>
+            ))}
+          </dl>
+        )}
+      </div>
 
       {Diagram && <Diagram caption={t.captions[p.id]} />}
 
-      {p.highlights && (
-        <>
-          <h4 className="feature__label">{t.platform}</h4>
-          <ul className="highlights">
-            {p.highlights.map((h) => (
-              <li key={h.title}>
-                <h5 className="highlights__title">{h.title}</h5>
-                <p>{h.text}</p>
-              </li>
-            ))}
-          </ul>
-          <h4 className="feature__label">{t.built}</h4>
-        </>
-      )}
+      <h4 className="feature__label">{t.built}</h4>
 
       <div className="feature__detail">
         <List className="bullets" items={p.bullets} />
-        <List className="tags" items={p.tech} label={t.technologies} />
+        <TagList items={p.tech} label={t.technologies} />
+
+        {p.highlights && (
+          <details className="feature__disclosure">
+            <summary>{t.platformDisclosure(p.highlights.length)}</summary>
+            <ul className="highlights">
+              {p.highlights.map((h) => (
+                <li key={h.title}>
+                  <h5 className="highlights__title">{h.title}</h5>
+                  <p>{h.text}</p>
+                </li>
+              ))}
+            </ul>
+          </details>
+        )}
       </div>
     </article>
   );
@@ -90,17 +114,7 @@ export default function Work() {
   const others = data.PROJECTS.filter((p) => !p.featured);
 
   return (
-    <Section
-      id="work"
-      title={t.sections.work}
-      intro={
-        <ul className="section__intro intro-lines">
-          {t.workIntro.map((line) => (
-            <li key={line}>{line}</li>
-          ))}
-        </ul>
-      }
-    >
+    <Section id="work" title={t.sections.work}>
       {featured.map((p) => (
         <Feature key={p.id} project={p} />
       ))}
@@ -109,28 +123,41 @@ export default function Work() {
         <h3 className="more__title">{t.moreProjects}</h3>
         <ul className="more__grid">
           {others.map((p) => (
-            <li key={p.id} className="project">
-              <h4 className="project__name">{p.name}</h4>
-              <p className="project__sub">{p.sub}</p>
-              <p className="project__meta">
-                <span>{p.role}</span>
-                <span>{p.period}</span>
-              </p>
-              <p className="project__summary">{p.summary}</p>
-              {p.award && (
-                <a
-                  className="project__award"
-                  href={p.awardLink}
-                  target="_blank"
-                  rel="noreferrer"
-                >
-                  <AwardIcon />
-                  {p.award}
-                </a>
-              )}
-              <List className="bullets" items={p.bullets} />
-              <List className="tags" items={p.tech} label={t.technologies} />
-              <SiteLink href={p.link} />
+            <li key={p.id} id={`project-${p.id}`} className="project">
+              <div className="project__body">
+                <h4 className="project__name">{p.name}</h4>
+                <p className="project__sub">{p.sub}</p>
+                <p className="project__meta">
+                  {p.org && <span>{p.org}</span>}
+                  <span>{p.role}</span>
+                  <span className="project__period">{p.period}</span>
+                </p>
+                <p className="project__summary">{p.summary}</p>
+                {p.award && (
+                  <a
+                    className="project__award"
+                    href={p.awardLink}
+                    target="_blank"
+                    rel="noreferrer"
+                  >
+                    <AwardIcon />
+                    {p.award}
+                  </a>
+                )}
+                <TagList items={p.tech} label={t.technologies} />
+              </div>
+
+              <div className="project__foot">
+                <details className="project__disclosure">
+                  <summary>{t.moreDetails}</summary>
+                  <List className="bullets" items={p.bullets} />
+                </details>
+                {p.link ? (
+                  <SiteLink href={p.link} />
+                ) : (
+                  <span className="project__private">{t.privateSystemNote}</span>
+                )}
+              </div>
             </li>
           ))}
         </ul>

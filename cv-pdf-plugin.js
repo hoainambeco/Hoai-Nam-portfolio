@@ -4,7 +4,7 @@
 // Override the browser with CHROME_PATH.
 import { execFile } from 'node:child_process';
 import process from 'node:process';
-import { existsSync, mkdtempSync, rmSync } from 'node:fs';
+import { createReadStream, existsSync, mkdtempSync, rmSync, statSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { promisify } from 'node:util';
 import { join, resolve } from 'node:path';
@@ -31,11 +31,40 @@ export default function cvPdf() {
   let config;
   return {
     name: 'cv-pdf',
-    apply: 'build',
     configResolved(resolved) {
       config = resolved;
     },
+    configureServer(server) {
+      // In dev mode, Vite's SPA fallback otherwise returns index.html (200 text/html)
+      // for unbuilt *.pdf routes. Serve dist/*.pdf when present or redirect to the HTML CV.
+      server.middlewares.use((req, res, next) => {
+        const pathOnly = (req.url || '').split('?')[0];
+        const match = PAGES.find(([, pdf]) => pathOnly === `${config.base}${pdf}`);
+        if (!match) return next();
+
+        const [htmlPage, pdfName] = match;
+        const builtPdf = resolve(config.root, config.build.outDir, pdfName);
+        if (existsSync(builtPdf)) {
+          const { size } = statSync(builtPdf);
+          res.writeHead(200, {
+            'Content-Type': 'application/pdf',
+            'Content-Length': size,
+            'Content-Disposition': `inline; filename="${pdfName}"`,
+            'Cache-Control': 'no-store',
+          });
+          createReadStream(builtPdf).pipe(res);
+          return;
+        }
+
+        res.writeHead(302, {
+          Location: `${config.base}${htmlPage}`,
+          'Cache-Control': 'no-store',
+        });
+        res.end();
+      });
+    },
     async closeBundle() {
+      if (config?.command !== 'build') return;
       const chrome = CHROME_CANDIDATES.find((p) => p && existsSync(p));
       if (!chrome) {
         config.logger.warn('[cv-pdf] no Chrome/Chromium found (set CHROME_PATH) — CV PDFs not generated');

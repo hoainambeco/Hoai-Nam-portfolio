@@ -22,3 +22,15 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+#AI Agents
+.agent/
+.agents/
+.cursor/
+.gemini/
+.claude/
+.dsh/
+.opencode/
+.github/agents/
+.github/skills/
+.github/hooks/

@@ -10,7 +10,7 @@ export default function CV({ lang }) {
     localize(lang);
   // The Vietnamese CV carries the name with its diacritics.
   const name = lang === 'vi' ? PROFILE.nameNative : PROFILE.name;
-  const home = lang === 'vi' ? `${BASE}?lang=vi` : `${BASE}?lang=en`;
+  const home = lang === 'vi' ? `${BASE}?lang=vi` : BASE;
 
   const cvProjects = PROJECTS.filter((p) => p.cvFeatured !== false);
   const cvSkillGroups = SKILL_GROUPS.filter((g) => g.key !== 'languages');

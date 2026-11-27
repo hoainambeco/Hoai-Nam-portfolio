@@ -1,3 +1,5 @@
+import { useRef, useState } from 'react';
+import { CV_LINKS } from '../data/localize';
 import { copyText, useFlash } from '../lib/hooks';
 import { useI18n } from '../lib/i18n';
 import { CheckIcon, CopyIcon } from './Icons';
@@ -5,11 +7,26 @@ import Section from './Section';
 
 export default function Contact() {
   const [copied, flash] = useFlash();
+  const [copyBlocked, setCopyBlocked] = useState(false);
+  const emailRef = useRef(null);
   const { t, data } = useI18n();
   const { PROFILE, SOCIALS } = data;
 
   const copyEmail = async () => {
-    if (await copyText(PROFILE.email)) flash();
+    if (await copyText(PROFILE.email)) {
+      setCopyBlocked(false);
+      flash();
+      return;
+    }
+
+    setCopyBlocked(true);
+    if (emailRef.current && window.getSelection) {
+      const range = document.createRange();
+      range.selectNodeContents(emailRef.current);
+      const sel = window.getSelection();
+      sel?.removeAllRanges();
+      sel?.addRange(range);
+    }
   };
 
   return (
@@ -20,7 +37,7 @@ export default function Contact() {
         </p>
 
         <div className="contact__email-row">
-          <a className="contact__email" href={`mailto:${PROFILE.email}`}>
+          <a ref={emailRef} className="contact__email" href={`mailto:${PROFILE.email}`}>
             {PROFILE.email}
           </a>
           <button
@@ -30,12 +47,18 @@ export default function Contact() {
             aria-label={copied ? t.copiedLabel : t.copyLabel}
           >
             {copied ? <CheckIcon /> : <CopyIcon />}
-            {copied ? t.copied : t.copy}
+            {copied ? t.copied : copyBlocked ? t.copyFailed : t.copy}
           </button>
           <span className="visually-hidden" aria-live="polite">
             {copied ? t.copiedLive : ''}
           </span>
         </div>
+
+        {copyBlocked && (
+          <p className="contact__copy-hint" role="status">
+            {t.copyFailedLive(PROFILE.email)}
+          </p>
+        )}
 
         <dl className="contact__list">
           <div>
@@ -55,12 +78,28 @@ export default function Contact() {
             </div>
           ))}
           <div>
-            <dt>CV</dt>
-            <dd>
-              <a href={data.cvUrl}>{t.readOnline}</a> {t.or}{' '}
-              <a href={data.cvPdf} download={data.cvPdfName}>
-                {t.downloadPdf}
-              </a>
+            <dt>CV ({t.cvFormatNote})</dt>
+            <dd className="contact__cv-links">
+              <span>
+                <strong>{t.cvLangEn}:</strong>{' '}
+                <a href={CV_LINKS.en.cvUrl} target="_blank" rel="noreferrer">
+                  {t.readOnline}
+                </a>{' '}
+                /{' '}
+                <a href={CV_LINKS.en.cvPdf} download={CV_LINKS.en.cvPdfName}>
+                  {t.downloadPdf}
+                </a>
+              </span>
+              <span>
+                <strong>{t.cvLangVi}:</strong>{' '}
+                <a href={CV_LINKS.vi.cvUrl} target="_blank" rel="noreferrer">
+                  {t.readOnline}
+                </a>{' '}
+                /{' '}
+                <a href={CV_LINKS.vi.cvPdf} download={CV_LINKS.vi.cvPdfName}>
+                  {t.downloadPdf}
+                </a>
+              </span>
             </dd>
           </div>
         </dl>

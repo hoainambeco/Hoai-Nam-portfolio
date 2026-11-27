@@ -8,7 +8,7 @@ export const PROFILE = {
   name: 'Nguyen Hoai Nam',
   nameNative: 'Nguyễn Hoài Nam',
   intro:
-    'Software & AI Platform Engineer in Ha Noi. I architect high-throughput distributed systems with NestJS microservices, Kafka, Redis Cluster, and Elasticsearch, alongside production AI agent infrastructure—MCP servers, multi-provider LLM gateways, and hybrid RAG—owning products end-to-end across React/Next.js and AWS.',
+    'Software & AI Platform Engineer in Ha Noi. I architect high-throughput NestJS & Kafka systems and multi-tenant AI agent infrastructure (MCP, LLM gateways, hybrid RAG) end-to-end.',
   focus: 'Distributed Systems, AI Agents & Microservices',
   role: 'Software & AI Platform Engineer',
   tagline: 'Software Engineering · Distributed Systems · AI Agent Infrastructure · Full-Stack',
@@ -159,6 +159,7 @@ export const PROJECTS = [
   {
     id: 'sotaagents',
     name: 'SotaAgents',
+    org: 'SotaTek JSC',
     sub: 'Multi-tenant Enterprise AI Platform',
     period: '04/2026 – Present',
     role: 'Software & AI Platform Engineer',
@@ -167,6 +168,11 @@ export const PROJECTS = [
     link: 'https://sotaagents.ai/',
     summary:
       'Multi-tenant enterprise AI workspace serving 10+ organizations—unifying Claude, GPT, and Gemini with hybrid RAG, installable app backends, and bidirectional MCP tool infrastructure.',
+    metrics: [
+      { value: '10+ orgs', label: 'Multi-tenant isolation & billing' },
+      { value: '2-way MCP', label: 'Inbound & outbound tool bridge' },
+      { value: '60s HMAC', label: 'Single-use signed embed tickets' },
+    ],
     // What the platform does — taken from the public manual at app.sotaagents.ai/manual.
     highlights: [
       {
@@ -226,6 +232,7 @@ export const PROJECTS = [
   {
     id: 'llm-gateway',
     name: 'LLM Gateway Proxy',
+    org: 'Open-source',
     sub: 'Open-source Multi-Provider LLM Gateway',
     period: '09/2026 – Present',
     role: 'Creator & Maintainer (Open-Source)',
@@ -234,6 +241,11 @@ export const PROJECTS = [
     link: 'https://github.com/hoainambeco/llm-gateway-proxy',
     summary:
       'Self-hosted NestJS + Fastify gateway exposing unified OpenAI-, Anthropic-, and Gemini-compatible endpoints across multiple LLM upstreams with regex routing, automated failover, and multi-credential quota rotation.',
+    metrics: [
+      { value: '4 upstreams', label: 'OpenAI, Claude, Gemini & Copilot' },
+      { value: '<1ms cache', label: 'In-memory RBAC key validation' },
+      { value: '429 failover', label: 'Cooldown & OAuth pool rotation' },
+    ],
     bullets: [
       'Built a standalone NestJS + Fastify proxy gateway unifying 4 upstream LLM providers (OpenAI, Anthropic Claude, Google Gemini, GitHub Copilot) behind OpenAI-, Anthropic-, and Gemini-compatible APIs with regex routing and dynamic model discovery.',
       'Engineered a fault-tolerant upstream credential pool featuring round-robin, sticky, and cache-first selection, automated OAuth/token refresh, 429 cooldowns, cross-provider failover chains, and in-memory thought-signature recovery for reasoning models.',
@@ -258,6 +270,7 @@ export const PROJECTS = [
   {
     id: 'careerviet',
     name: 'CareerViet',
+    org: 'IGB Soft JSC',
     sub: 'Recruitment Platform — Microservices Migration',
     period: '04/2025 – 04/2026',
     role: 'Backend Engineer',
@@ -266,6 +279,11 @@ export const PROJECTS = [
     link: 'https://careerviet.vn/',
     summary:
       'Architectural decomposition of a high-traffic legacy PHP monolith into 12+ event-driven NestJS microservices serving 5M+ candidates, 25K+ enterprise employers, and 2M+ annual job listings & applications.',
+    metrics: [
+      { value: '12+ services', label: 'Decomposed behind Kong Gateway' },
+      { value: '~35% faster', label: 'p95 job search on Elasticsearch' },
+      { value: '~40% offload', label: 'Primary DB reads via Redis Cluster' },
+    ],
     bullets: [
       'Decomposed a legacy PHP monolith into 12+ domain-isolated NestJS microservices behind Kong Gateway, powering 5M+ candidates, 25K+ enterprise employers, and 2M+ annual job listings & applications with independent service deployability.',
       'Orchestrated distributed transactions over Kafka using the Saga pattern across PostgreSQL, MongoDB, and Oracle PL/SQL, preserving eventual consistency under high write concurrency without cross-database locks.',
@@ -288,6 +306,7 @@ export const PROJECTS = [
   {
     id: 'acanet',
     name: 'Acanet',
+    org: 'DATH Solutions JSC',
     sub: 'SocialFi & Telegram MiniApp',
     period: '07/2024 – 04/2025',
     role: 'Full-Stack & Blockchain Engineer',
@@ -319,6 +338,7 @@ export const PROJECTS = [
   {
     id: 'boffice',
     name: 'BOffice',
+    org: 'Bytesoft Vietnam JSC',
     sub: 'Enterprise Operations Suite',
     period: '07/2022 – 07/2024',
     role: 'Backend Engineer',
@@ -336,6 +356,7 @@ export const PROJECTS = [
   {
     id: 'bvote',
     name: 'Bvote',
+    org: 'Bytesoft Vietnam JSC',
     sub: 'Real-Time Shareholder Voting Platform',
     period: '10/2022 – 07/2024',
     role: 'Full-Stack Engineer',
@@ -359,6 +380,10 @@ export const EXPERIENCE = [
     role: 'Software & AI Platform Engineer',
     period: '04/2026 – Present',
     current: true,
+    projectId: 'sotaagents',
+    projectLabel: 'SotaAgents architecture',
+    summary:
+      'Own multi-tenant AI agent infrastructure (SotaAgents) for 10+ organizations—bidirectional MCP servers, manifest-gated app backends, per-turn credit billing, and Japanese enterprise NestJS/React systems.',
     bullets: [
       'Own core agent-platform architecture for SotaAgents across 10+ enterprise organizations—designing bidirectional MCP servers, dynamic app tool catalogs, and per-turn credit monetization.',
       'Enforce zero-trust multi-tenant security boundaries across installable app backends, combining manifest-scoped permission grants, workspace RBAC, and auditable tenant lifecycle governance.',
@@ -385,6 +410,10 @@ export const EXPERIENCE = [
     role: 'Backend Engineer',
     note: 'Project-based',
     period: '04/2025 – 04/2026',
+    projectId: 'careerviet',
+    projectLabel: 'CareerViet migration',
+    summary:
+      'Led the strangler-fig migration of CareerViet from a PHP monolith to 12+ NestJS microservices behind Kong Gateway—cutting p95 search latency ~35% and primary DB read load ~40%.',
     bullets: [
       'Led the strangler-fig decomposition of CareerViet’s legacy PHP monolith into 12+ domain-isolated NestJS microservices behind Kong Gateway, decoupling release cycles across engineering teams.',
       'Modernized cross-database consistency and search infrastructure using Kafka Saga workflows, Elasticsearch, and Redis Cluster—cutting p95 search latency by ~35% and primary DB read load by ~40%.',
@@ -408,6 +437,10 @@ export const EXPERIENCE = [
     role: 'Full-Stack & Blockchain Engineer',
     note: 'Project-based',
     period: '07/2024 – 04/2025',
+    projectId: 'acanet',
+    projectLabel: 'Acanet platform',
+    summary:
+      'Owned backend and smart-contract delivery for Acanet’s SocialFi super-app & Telegram MiniApp across BNB Chain and Aptos/Movement—Runner-up at Movement Olympus Hackathon.',
     bullets: [
       'Owned end-to-end backend and smart-contract engineering for Acanet’s high-concurrency SocialFi platform and Telegram MiniApp, winning Runner-up at the global Movement Olympus Hackathon.',
       'Engineered cross-chain reward infrastructure across BNB Chain (Solidity) and Aptos/Movement (Move), pairing idempotent Bull/Redis payout queues with gas-efficient Merkle-proof claims.',
@@ -419,6 +452,10 @@ export const EXPERIENCE = [
     company: 'Bytesoft Vietnam JSC',
     role: 'Backend Engineer',
     period: '06/2022 – 07/2024',
+    projectId: 'boffice',
+    projectLabel: 'BOffice & Bvote',
+    summary:
+      'Built multi-module enterprise ERP backends (BOffice) and real-time shareholder voting systems (Bvote) on NestJS, Node.js, MySQL, MongoDB, Redis, and GitLab CI/CD.',
     bullets: [
       'Built and scaled multi-module enterprise ERP backends (BOffice — recruitment, attendance, document workflows) and real-time online shareholder voting systems (Bvote) on NestJS, Node.js, MySQL, MongoDB, and Redis.',
       'Standardized REST, GraphQL, and Socket.io/WebSocket API contracts alongside Docker, Nginx, and GitLab CI/CD pipelines, accelerating release cycles and production stability.',
