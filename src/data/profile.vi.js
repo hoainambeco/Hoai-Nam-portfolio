@@ -32,6 +32,11 @@ export const VI = {
   },
 
   skills: {
+    programming: {
+      label: 'Ngôn ngữ lập trình',
+      summary:
+        'Các ngôn ngữ đã dùng trên production cho backend, frontend, cơ sở dữ liệu và smart contract.',
+    },
     backend: {
       label: 'Backend & Hệ thống phân tán',
       summary:
@@ -46,6 +51,11 @@ export const VI = {
       label: 'Dữ liệu, Caching & Tìm kiếm',
       summary:
         'Thiết kế lưu trữ đa cơ sở dữ liệu (quan hệ & NoSQL), Redis Cluster sẵn sàng cao, và đồng bộ tìm kiếm thời gian thực đa nguồn với Elasticsearch và OpenSearch.',
+    },
+    aitools: {
+      label: 'Công cụ lập trình AI',
+      summary:
+        'Phát triển có AI hỗ trợ trong công việc hằng ngày: CLI coding agent và trợ lý trong editor cho triển khai, refactor, review và viết test.',
     },
     devops: {
       label: 'DevOps & Đám mây',
@@ -74,6 +84,12 @@ export const VI = {
     sotaagents: {
       sub: 'Nền tảng AI Workspace đa tenant cho doanh nghiệp',
       role: 'Software & AI Platform Engineer',
+      duties: [
+        'Chịu trách nhiệm kiến trúc lõi của nền tảng agent cho hơn 10 tổ chức doanh nghiệp.',
+        'Thiết kế và triển khai MCP server hai chiều, danh mục tool động của app và tính credit theo lượt.',
+        'Đảm bảo bảo mật đa tenant: cấp quyền theo manifest, RBAC theo workspace và vòng đời tenant có audit.',
+        'Phát triển backend NestJS và frontend React / Next.js trên AWS và Docker.',
+      ],
       summary:
         'Nền tảng AI workspace đa tenant phục vụ hơn 10 doanh nghiệp — hợp nhất Claude, GPT và Gemini với hybrid RAG, hệ sinh thái app cài thêm trên backend riêng và hạ tầng công cụ MCP hai chiều.',
       metrics: [
@@ -126,6 +142,18 @@ export const VI = {
       org: 'Mã nguồn mở',
       sub: 'LLM Gateway đa nhà cung cấp mã nguồn mở',
       role: 'Tác giả & Maintainer (Open-Source)',
+      duties: [
+        'Tác giả duy nhất: thiết kế, triển khai, kiểm thử, viết tài liệu và phát hành.',
+        'Xây dựng cả gateway NestJS lẫn console giám sát bằng React.',
+        'Phát hành Docker image lên GHCR qua GitHub Actions và duy trì repository.',
+      ],
+      features: [
+        'Một endpoint cung cấp API tương thích OpenAI, Anthropic và Gemini.',
+        'Định tuyến model bằng regex và tự khám phá model trên 4 upstream.',
+        'Pool credential với round-robin / sticky, cooldown khi gặp 429 và failover giữa các nhà cung cấp.',
+        'API key RBAC được băm, kiểm tra qua cache trong bộ nhớ.',
+        'Web console tích hợp để xem hạn mức và lưu lượng trực tiếp.',
+      ],
       summary:
         'Gateway NestJS + Fastify tự host cung cấp endpoint chuẩn OpenAI, Anthropic và Gemini đứng trước nhiều nhà cung cấp LLM, tích hợp định tuyến regex, tự động failover và điều phối hạn mức đa tài khoản.',
       metrics: [
@@ -143,6 +171,17 @@ export const VI = {
     careerviet: {
       sub: 'Nền tảng tuyển dụng — Chuyển đổi Microservices',
       role: 'Backend Engineer',
+      duties: [
+        'Dẫn dắt quá trình chuyển đổi kiểu strangler-fig từ monolith PHP sang NestJS microservices.',
+        'Xác định ranh giới service và xây dựng các backend service sau Kong Gateway.',
+        'Triển khai luồng Saga trên Kafka, chuyển Solr → Elasticsearch và cache Redis Cluster.',
+      ],
+      features: [
+        'Tìm kiếm việc làm trên Elasticsearch, đồng bộ thời gian thực với ba cơ sở dữ liệu.',
+        'Tin tuyển dụng và hồ sơ ứng tuyển cho ứng viên và nhà tuyển dụng.',
+        'Nhất quán dữ liệu giữa PostgreSQL, MongoDB và Oracle bằng giao dịch Saga.',
+        'Định tuyến API và giới hạn tần suất tập trung qua Kong Gateway.',
+      ],
       summary:
         'Phân rã hệ thống PHP monolith lưu lượng lớn sang hơn 12 NestJS microservices hướng sự kiện, phục vụ hơn 5 triệu ứng viên, 25.000+ doanh nghiệp và 2 triệu+ tin tuyển dụng & lượt ứng tuyển mỗi năm.',
       metrics: [
@@ -160,6 +199,17 @@ export const VI = {
     acanet: {
       sub: 'SocialFi & Telegram MiniApp',
       role: 'Full-Stack & Blockchain Engineer',
+      duties: [
+        'Phụ trách toàn bộ backend và smart contract từ đầu đến cuối.',
+        'Xây dựng Telegram MiniApp bằng Next.js và API NestJS phía sau.',
+        'Viết và triển khai smart contract Solidity (BNB Chain) và Move (Aptos / Movement).',
+      ],
+      features: [
+        'Đăng nhập Telegram MiniApp bằng initData có chữ ký.',
+        'Bảng tin xã hội, nhiệm vụ (quest) và giới thiệu nhiều tầng.',
+        'Trả thưởng token theo lô, chống sybil và sổ cái điểm → ACN.',
+        'Nhận airdrop on-chain xác thực bằng Merkle proof, trạng thái claim trực tiếp qua WebSocket.',
+      ],
       award: 'Á quân — Movement Olympus Hackathon',
       summary:
         'Siêu ứng dụng SocialFi và Telegram MiniApp chịu tải cao vận hành các chiến dịch airdrop ACN — hệ thống nhiệm vụ, giới thiệu đa tầng và nhận thưởng on-chain bằng Merkle-proof trên BNB Chain và Aptos/Movement.',
@@ -172,6 +222,17 @@ export const VI = {
     boffice: {
       sub: 'Bộ phần mềm quản trị vận hành doanh nghiệp',
       role: 'Backend Engineer',
+      duties: [
+        'Phát triển các backend service lõi cho module tuyển dụng, chấm công và tài liệu.',
+        'Viết hợp đồng API OpenAPI / Swagger và thông báo qua WebSocket.',
+        'Tự động hoá triển khai bằng Docker, Nginx và GitLab CI/CD trên server Linux.',
+      ],
+      features: [
+        'Quản lý tuyển dụng.',
+        'Chấm công.',
+        'Quy trình xử lý tài liệu.',
+        'Thông báo thời gian thực.',
+      ],
       summary:
         'Hệ thống backend ERP đa phân hệ (tuyển dụng, chấm công, quản lý tài liệu) cho doanh nghiệp trong nước và quốc tế.',
       bullets: [
@@ -182,6 +243,17 @@ export const VI = {
     bvote: {
       sub: 'Nền tảng bỏ phiếu cổ đông trực tuyến thời gian thực',
       role: 'Full-Stack Engineer',
+      duties: [
+        'Xây dựng cả API Node.js / Express lẫn frontend React.',
+        'Triển khai phân quyền RBAC và quy trình bỏ phiếu có thể kiểm toán.',
+        'Thiết lập kiểm phiếu trực tiếp bằng Socket.io + Redis và phát hành tự host bằng Docker, Nginx, GitLab Runner.',
+      ],
+      features: [
+        'Biểu quyết trực tuyến Đại hội đồng cổ đông (GMS).',
+        'Kiểm phiếu thời gian thực.',
+        'Phân quyền chi tiết cho cổ đông và ban tổ chức.',
+        'Lưu vết phiếu bầu có thể kiểm toán.',
+      ],
       summary:
         'Nền tảng tổ chức và kiểm phiếu Đại hội đồng cổ đông (ĐHĐCĐ) trực tuyến sẵn sàng cao theo thời gian thực.',
       bullets: [

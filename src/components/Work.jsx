@@ -84,9 +84,17 @@ function Feature({ project: p }) {
 
       {Diagram && <Diagram caption={t.captions[p.id]} />}
 
-      <h4 className="feature__label">{t.built}</h4>
+      <h4 className="feature__label">{t.duties}</h4>
 
       <div className="feature__detail">
+        <List className="bullets" items={p.duties} />
+        {p.features && (
+          <>
+            <h5 className="feature__subhead">{t.functions}</h5>
+            <List className="bullets" items={p.features} />
+          </>
+        )}
+        <h5 className="feature__subhead">{t.built}</h5>
         <List className="bullets" items={p.bullets} />
         <TagList items={p.tech} label={t.technologies} />
 
@@ -148,8 +156,13 @@ export default function Work() {
               </div>
 
               <div className="project__foot">
-                <details className="project__disclosure">
+                <details className="project__disclosure" open>
                   <summary>{t.moreDetails}</summary>
+                  <h5 className="feature__subhead">{t.duties}</h5>
+                  <List className="bullets" items={p.duties} />
+                  <h5 className="feature__subhead">{t.functions}</h5>
+                  <List className="bullets" items={p.features} />
+                  <h5 className="feature__subhead">{t.built}</h5>
                   <List className="bullets" items={p.bullets} />
                 </details>
                 {p.link ? (

@@ -52,6 +52,13 @@ export const EDUCATION = [
 
 export const SKILL_GROUPS = [
   {
+    key: 'programming',
+    label: 'Programming Languages',
+    summary:
+      'Languages used in production across back end, front end, databases and smart contracts.',
+    items: ['TypeScript', 'JavaScript', 'SQL / PL/SQL', 'Solidity', 'Move', 'HTML / CSS'],
+  },
+  {
     key: 'backend',
     label: 'Backend & Distributed Systems',
     summary:
@@ -102,6 +109,13 @@ export const SKILL_GROUPS = [
       'OpenSearch',
       'SQLite / TypeORM',
     ],
+  },
+  {
+    key: 'aitools',
+    label: 'AI Coding Tools',
+    summary:
+      'AI-assisted development in daily work: agentic coding CLIs and editor assistants for implementation, refactoring, review and test writing.',
+    items: ['Claude Code', 'Codex', 'Gemini', 'DeepSeek (via agent harness)', 'OpenCode', 'GitHub Copilot'],
   },
   {
     key: 'devops',
@@ -163,6 +177,12 @@ export const PROJECTS = [
     sub: 'Multi-tenant Enterprise AI Platform',
     period: '04/2026 – Present',
     role: 'Software & AI Platform Engineer',
+    duties: [
+      'Own the core agent-platform architecture for 10+ enterprise organizations.',
+      'Design and implement the bidirectional MCP servers, dynamic app tool catalogs and per-turn credit billing.',
+      'Enforce multi-tenant security: manifest permission grants, workspace RBAC and auditable tenant lifecycle.',
+      'Deliver the NestJS back end and the React / Next.js front end on AWS and Docker.',
+    ],
     featured: true,
     cvFeatured: true,
     link: 'https://sotaagents.ai/',
@@ -236,6 +256,18 @@ export const PROJECTS = [
     sub: 'Open-source Multi-Provider LLM Gateway',
     period: '09/2026 – Present',
     role: 'Creator & Maintainer (Open-Source)',
+    duties: [
+      'Sole author: design, implementation, testing, documentation and releases.',
+      'Build both the NestJS gateway and its React observability console.',
+      'Publish Docker images to GHCR through GitHub Actions and maintain the repository.',
+    ],
+    features: [
+      'One endpoint exposing OpenAI-, Anthropic- and Gemini-compatible APIs.',
+      'Regex model routing and dynamic model discovery across 4 upstreams.',
+      'Credential pool with round-robin / sticky selection, 429 cooldown and cross-provider failover.',
+      'Hashed RBAC API keys with in-memory validation cache.',
+      'Embedded web console for quota and live traffic.',
+    ],
     featured: true,
     cvFeatured: true,
     link: 'https://github.com/hoainambeco/llm-gateway-proxy',
@@ -274,6 +306,17 @@ export const PROJECTS = [
     sub: 'Recruitment Platform — Microservices Migration',
     period: '04/2025 – 04/2026',
     role: 'Backend Engineer',
+    duties: [
+      'Led the strangler-fig migration from the PHP monolith to NestJS microservices.',
+      'Defined service boundaries and built the backend services behind Kong Gateway.',
+      'Implemented Kafka Saga workflows, the Solr → Elasticsearch migration and Redis Cluster caching.',
+    ],
+    features: [
+      'Job search on Elasticsearch, kept in sync with three databases in real time.',
+      'Job listings and applications for candidates and employers.',
+      'Cross-database consistency (PostgreSQL, MongoDB, Oracle) through Saga transactions.',
+      'Centralized API routing and rate limiting through Kong Gateway.',
+    ],
     featured: true,
     cvFeatured: true,
     link: 'https://careerviet.vn/',
@@ -310,6 +353,17 @@ export const PROJECTS = [
     sub: 'SocialFi & Telegram MiniApp',
     period: '07/2024 – 04/2025',
     role: 'Full-Stack & Blockchain Engineer',
+    duties: [
+      'Owned the back end and the smart contracts end to end.',
+      'Built the Telegram MiniApp with Next.js and the NestJS API behind it.',
+      'Wrote and deployed the Solidity (BNB Chain) and Move (Aptos / Movement) contracts.',
+    ],
+    features: [
+      'Telegram MiniApp sign-in using signed initData.',
+      'Social feed, quests and multi-tier referral tracking.',
+      'Batched token payouts with anti-sybil checks and a points → ACN ledger.',
+      'On-chain airdrop claims verified by Merkle proofs, with live claim status over WebSockets.',
+    ],
     featured: false,
     cvFeatured: true,
     link: '',
@@ -342,6 +396,17 @@ export const PROJECTS = [
     sub: 'Enterprise Operations Suite',
     period: '07/2022 – 07/2024',
     role: 'Backend Engineer',
+    duties: [
+      'Developed the core backend services for the recruitment, timekeeping and document modules.',
+      'Wrote the OpenAPI / Swagger contracts and WebSocket notifications.',
+      'Automated Docker, Nginx and GitLab CI/CD deployments on Linux servers.',
+    ],
+    features: [
+      'Recruitment management.',
+      'Attendance and timekeeping.',
+      'Document workflows.',
+      'Real-time notifications.',
+    ],
     featured: false,
     cvFeatured: false,
     link: 'https://boffice.bytesoft.vn/',
@@ -360,6 +425,17 @@ export const PROJECTS = [
     sub: 'Real-Time Shareholder Voting Platform',
     period: '10/2022 – 07/2024',
     role: 'Full-Stack Engineer',
+    duties: [
+      'Built both the Node.js / Express API and the React front end.',
+      'Implemented role-based access control and the auditable ballot workflow.',
+      'Set up live tallying with Socket.io + Redis and self-hosted releases with Docker, Nginx and GitLab Runner.',
+    ],
+    features: [
+      'Online General Meeting of Shareholders (GMS) voting.',
+      'Real-time ballot tallying.',
+      'Granular role-based access for shareholders and organizers.',
+      'Auditable ballot records.',
+    ],
     featured: false,
     cvFeatured: false,
     link: 'https://bvote.vn/',

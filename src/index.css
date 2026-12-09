@@ -1120,6 +1120,20 @@ button {
   min-width: 0;
 }
 
+.feature__subhead,
+.project__disclosure .feature__subhead {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+  margin: 6px 0 10px;
+}
+.project__disclosure .feature__subhead {
+  margin-top: 14px;
+}
+
 .bullets {
   display: grid;
   gap: 10px;
@@ -1530,6 +1544,7 @@ button {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 16px;
+  align-items: start;
 }
 .project {
   display: flex;
