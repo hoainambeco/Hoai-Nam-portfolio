@@ -139,7 +139,7 @@ const COPY = {
         w: 184,
         h: 72,
         title: 'Kong Gateway',
-        sub: 'điều hướng & rate-limit',
+        sub: 'routing & rate-limit',
         detail: 'Định tuyến và giới hạn lưu lượng tập trung cho toàn bộ microservice tách từ monolith.',
       },
       {
@@ -280,7 +280,7 @@ export default function CareerVietDiagram({ caption }) {
         <g
           className={`arch-node ${selectedId === 'services' ? 'arch-node--selected' : ''}`}
           role="button"
-          tabIndex={0}
+          tabIndex={-1}
           aria-pressed={selectedId === 'services'}
           onClick={() => setSelectedId('services')}
           onKeyDown={(e) => {
@@ -314,7 +314,7 @@ export default function CareerVietDiagram({ caption }) {
         <g
           className={`arch-node ${selectedId === 'bus' ? 'arch-node--selected' : ''}`}
           role="button"
-          tabIndex={0}
+          tabIndex={-1}
           aria-pressed={selectedId === 'bus'}
           onClick={() => setSelectedId('bus')}
           onKeyDown={(e) => {

@@ -247,8 +247,14 @@ export default function SotaAgentsDiagram({ caption }) {
           />
         ))}
         <path className="arch-link" d="M201 80H254" markerStart={ARROW_URL} markerEnd={ARROW_URL} />
-        <text className="arch-sub" x="227" y="70" textAnchor="middle">
-          {c.ingressLabel}
+        {/* The gap between Clients and the gateway is ~53 units wide, so the
+            two protocols are stacked above the arrow instead of one long line. */}
+        <text className="arch-sub" x="227" textAnchor="middle">
+          {c.ingressLabel.split(' / ').map((part, i) => (
+            <tspan key={part} x="227" y={i === 0 ? 60 : 71}>
+              {part}
+            </tspan>
+          ))}
         </text>
         <path className="arch-link" d="M636 80H735" markerStart={ARROW_URL} markerEnd={ARROW_URL} />
         <text className="arch-sub" x="685" y="70" textAnchor="middle">
@@ -259,7 +265,7 @@ export default function SotaAgentsDiagram({ caption }) {
         <g
           className={`arch-node ${selectedId === 'gateway' ? 'arch-node--selected' : ''}`}
           role="button"
-          tabIndex={0}
+          tabIndex={-1}
           aria-pressed={selectedId === 'gateway'}
           onClick={() => setSelectedId('gateway')}
           onKeyDown={(e) => {
@@ -292,7 +298,7 @@ export default function SotaAgentsDiagram({ caption }) {
         <g
           className={`arch-node ${selectedId === 'bus' ? 'arch-node--selected' : ''}`}
           role="button"
-          tabIndex={0}
+          tabIndex={-1}
           aria-pressed={selectedId === 'bus'}
           onClick={() => setSelectedId('bus')}
           onKeyDown={(e) => {

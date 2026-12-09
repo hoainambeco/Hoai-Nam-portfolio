@@ -34,3 +34,4 @@ dist-ssr
 .github/agents/
 .github/skills/
 .github/hooks/
+.playwright-mcp/

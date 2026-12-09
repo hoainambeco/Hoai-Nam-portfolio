@@ -627,6 +627,8 @@ button {
 
 .plate {
   position: relative;
+  display: flex;
+  flex-direction: column;
   background: var(--surface);
   border: 1px solid var(--rule-strong);
 }
@@ -712,10 +714,18 @@ button {
       0 0 / 18px 18px;
 }
 
+.plate__hint {
+  padding: 9px 14px 0;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.02em;
+  color: var(--ink-2);
+}
+
 .plate__svg {
   width: 100%;
   height: auto;
-  padding: 12px 12px 6px;
+  padding: 6px 12px 6px;
 }
 
 .plate__edge {
@@ -725,6 +735,34 @@ button {
 }
 .plate__edge--copper {
   stroke: var(--copper);
+}
+.plate__edge--dash {
+  stroke-dasharray: 4 3;
+}
+.plate__zone {
+  fill: color-mix(in srgb, var(--paper) 60%, transparent);
+  stroke: var(--rule-strong);
+  stroke-width: 1;
+  stroke-dasharray: 4 3;
+}
+.plate__zone-label,
+.plate__note {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  fill: var(--ink-2);
+}
+.plate__ghost {
+  fill: none;
+  stroke: var(--rule-strong);
+  stroke-width: 1.25;
+  stroke-dasharray: 4 3;
+}
+.plate__ghost-title {
+  font-family: var(--font-display);
+  font-size: 14px;
+  font-weight: 600;
+  fill: var(--ink-2);
 }
 .plate__arrow-head {
   fill: var(--ink-3);
@@ -802,13 +840,13 @@ button {
 }
 .plate__node-title {
   font-family: var(--font-display);
-  font-size: 13px;
+  font-size: 14px;
   font-weight: 600;
   fill: var(--ink);
 }
 .plate__node-sub {
   font-family: var(--font-mono);
-  font-size: 10.5px;
+  font-size: 11.5px;
   fill: var(--ink-3);
 }
 
@@ -869,6 +907,9 @@ button {
 }
 
 .plate__tabs {
+  /* Sits right after the head in the DOM so keyboard users reach the tablist
+     before the nodes it controls; `order` keeps it at the foot of the plate. */
+  order: 3;
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   border-top: 1px solid var(--rule);
@@ -999,6 +1040,12 @@ button {
 
 .feature__head {
   min-width: 0;
+  /* Spans the summary and diagram rows so a tall head never pushes the
+     diagram down: both stack straight under each other in column 2. */
+  grid-row: 1 / span 2;
+}
+.section__grid > .feature:first-of-type .feature__head {
+  grid-row: auto;
 }
 
 .feature__title-row {
@@ -1055,9 +1102,7 @@ button {
 .feature__overview {
   grid-column: 2;
   display: grid;
-  grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
-  gap: 20px 28px;
-  align-items: start;
+  grid-template-columns: minmax(0, 1fr);
   margin-bottom: 20px;
 }
 
@@ -1068,56 +1113,24 @@ button {
   max-width: 64ch;
 }
 
-.feature__metrics {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  border: 1px solid var(--rule);
-  background: var(--surface);
-}
-.feature__metrics > div {
-  display: flex;
-  flex-direction: column-reverse;
-  justify-content: flex-end;
-  gap: 3px;
-  padding: 10px 12px;
-  border-right: 1px solid var(--rule);
-}
-.feature__metrics > div:last-child {
-  border-right: 0;
-}
-.feature__metrics dd {
-  font-family: var(--font-mono);
-  font-size: 0.9375rem;
-  font-weight: 600;
-  font-variant-numeric: tabular-nums;
-  line-height: 1.25;
-  color: var(--ink);
-}
-.feature__metrics dt {
-  font-size: 0.75rem;
-  line-height: 1.35;
-  color: var(--ink-3);
-}
-
 .feature__label {
-  grid-column: 1;
   font-family: var(--font-mono);
   font-size: 0.75rem;
   font-weight: 600;
   letter-spacing: 0.06em;
   text-transform: uppercase;
   color: var(--ink-3);
-  padding-top: 2px;
+  margin: 0 0 10px;
 }
 
-.section__grid > .feature:first-of-type .feature__label {
-  margin-top: 22px;
-  margin-bottom: 10px;
-}
-
-.feature__detail {
+/* Every feature keeps its prose in column 2 under the diagram; the three
+   variants below decide how that body is composed. */
+.feature__body {
   grid-column: 2;
   min-width: 0;
+}
+.section__grid > .feature:first-of-type .feature__body {
+  margin-top: 22px;
 }
 
 .feature__subhead,
@@ -1178,6 +1191,7 @@ button {
   background: var(--surface);
 }
 .feature__disclosure summary {
+  min-height: 44px;
   padding: 10px 14px;
   font-family: var(--font-mono);
   font-size: 0.8125rem;
@@ -1202,6 +1216,121 @@ button {
 }
 .feature__disclosure[open] summary::after {
   content: '−';
+}
+
+.feature__disclosure-list {
+  padding: 14px 14px 0;
+  margin-bottom: 0;
+}
+.feature__disclosure-list li:last-child {
+  padding-bottom: 14px;
+}
+
+/* PLATFORM (FIG. 01): bullets run wide, the capability sheet stays visible. */
+.bullets--wide {
+  max-width: none;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px 32px;
+}
+.feature__body .feature__label--rule {
+  margin-top: 28px;
+  padding-top: 16px;
+  border-top: 1px solid var(--rule);
+}
+.feature--platform .highlights {
+  border: 1px solid var(--rule);
+  background: var(--surface);
+}
+.feature--platform .highlights li:nth-last-child(-n + 2) {
+  border-bottom: 0;
+}
+
+/* TOOL (FIG. 02): what I built beside what the tool does. */
+.feature__split {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+  gap: 0 32px;
+}
+.feature__split .bullets {
+  max-width: none;
+}
+.feature__split-aside {
+  padding-left: 28px;
+  border-left: 1px solid var(--rule);
+}
+
+/* CASE (FIG. 03): a title block over a full-width sheet, notes on cards. */
+.feature--case {
+  grid-template-columns: minmax(0, 1fr);
+}
+.feature.feature--case > * {
+  grid-column: 1;
+  grid-row: auto;
+}
+.feature__cells {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  margin-top: 16px;
+  border: 1px solid var(--rule);
+  background: var(--surface);
+}
+.feature__cells > div {
+  min-width: 0;
+  padding: 10px 14px;
+  border-right: 1px solid var(--rule);
+}
+.feature__cells > div:last-child {
+  border-right: 0;
+}
+.feature__cells dt {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+}
+.feature__cells dd {
+  margin-top: 4px;
+  font-size: 0.9375rem;
+  color: var(--ink);
+  overflow-wrap: anywhere;
+}
+.feature__cells .text-link {
+  font-size: 0.9375rem;
+}
+
+.notecards {
+  counter-reset: note;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  margin-bottom: 18px;
+  border-top: 1px solid var(--rule);
+  border-left: 1px solid var(--rule);
+}
+.notecards li {
+  counter-increment: note;
+  padding: 14px 18px 16px;
+  border-right: 1px solid var(--rule);
+  border-bottom: 1px solid var(--rule);
+  font-size: 0.9375rem;
+  line-height: 1.6;
+  color: var(--ink-2);
+}
+.notecards li::before {
+  content: 'N' counter(note);
+  display: block;
+  margin-bottom: 6px;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  color: var(--accent);
+}
+.feature__pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 16px;
+  align-items: start;
 }
 
 .highlights {
@@ -1266,7 +1395,7 @@ button {
 }
 .arch-zone-label {
   font-family: var(--font-mono);
-  font-size: 10.5px;
+  font-size: 12px;
   font-weight: 600;
   letter-spacing: 0.06em;
   fill: var(--ink-3);
@@ -1339,13 +1468,13 @@ button {
 }
 .arch-title {
   font-family: var(--font-display);
-  font-size: 15px;
+  font-size: 16px;
   font-weight: 600;
   fill: var(--ink);
 }
 .arch-sub {
   font-family: var(--font-mono);
-  font-size: 11.5px;
+  font-size: 13px;
   fill: var(--ink-3);
 }
 .arch-link {
@@ -1384,6 +1513,21 @@ button {
   color: var(--accent);
   border-top: 1px solid var(--rule);
   background: var(--surface-alt);
+}
+
+.diagram__notice {
+  padding: 9px 14px;
+  border-top: 1px solid var(--rule);
+  background: var(--copper-wash);
+  font-size: 0.8125rem;
+  line-height: 1.45;
+  color: var(--ink-2);
+}
+.diagram__notice strong {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.04em;
+  color: var(--ink);
 }
 
 .diagram__inspector {
@@ -1609,11 +1753,28 @@ button {
   border-top: 1px solid var(--rule);
 }
 .project__disclosure summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 28px;
   font-family: var(--font-mono);
   font-size: 0.75rem;
   font-weight: 500;
   color: var(--accent);
   cursor: pointer;
+  list-style: none;
+}
+.project__disclosure summary::-webkit-details-marker {
+  display: none;
+}
+.project__disclosure summary::after {
+  content: '+';
+  font-size: 1rem;
+  color: var(--accent);
+}
+.project__disclosure[open] summary::after {
+  content: '−';
 }
 .project__disclosure .bullets {
   margin-top: 10px;
@@ -1626,42 +1787,89 @@ button {
 }
 
 /* ═══════════════════════════════════════════════════════════════════════════
-   EXPERIENCE & PRINCIPLES
+   DRAWING SHEETS — TIMELINE, STACK SCHEDULE, CREDENTIALS, TITLE BLOCK
+   The hero plates' registration marks and figure strip, carried down the page.
    ═══════════════════════════════════════════════════════════════════════════ */
 
-.experience__body {
+.sheet {
+  position: relative;
+  min-width: 0;
+  background: var(--surface);
+  border: 1px solid var(--rule-strong);
+}
+
+.sheet__aside {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.04em;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink-3);
+}
+
+.experience__body,
+.skills__wrap,
+.education__sheet,
+#contact .section__grid > div:last-child {
   grid-column: 2;
   min-width: 0;
 }
 
-.principles {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 14px;
-  margin-bottom: 24px;
-}
-.principles__item {
-  padding: 14px 16px;
-  background: var(--surface);
-  border: 1px solid var(--rule);
-  font-size: 0.875rem;
-  line-height: 1.55;
-  color: var(--ink-2);
-}
+/* ── Timeline: a dated axis, one square tick per engagement ── */
 
-.job {
-  padding-block: 20px;
-  border-top: 1px solid var(--rule);
+.timeline {
+  padding: 4px 18px;
 }
-.job:last-child {
-  border-bottom: 1px solid var(--rule);
+.job {
+  display: grid;
+  grid-template-columns: minmax(104px, 128px) minmax(0, 1fr);
+}
+.job__period {
+  padding: 23px 18px 0 0;
+  text-align: right;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  line-height: 1.45;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink-3);
+}
+.job--current .job__period {
+  color: var(--accent);
+  font-weight: 600;
+}
+.job__main {
+  position: relative;
+  padding: 18px 0 20px 24px;
+}
+.job__main::after {
+  content: '';
+  position: absolute;
+  inset-block: 0;
+  left: 0;
+  width: 1px;
+  background: var(--rule-strong);
+}
+.job:first-child .job__main::after {
+  top: 24px;
+}
+.job:last-child .job__main::after {
+  bottom: calc(100% - 28px);
+}
+.job__main::before {
+  content: '';
+  position: absolute;
+  z-index: 1;
+  top: 24px;
+  left: -4px;
+  width: 8px;
+  height: 8px;
+  background: var(--surface);
+  border: 1.5px solid var(--ink-3);
+}
+.job--current .job__main::before {
+  background: var(--accent);
+  border-color: var(--accent);
 }
 .job__head {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  align-items: baseline;
-  gap: 6px 18px;
   margin-bottom: 8px;
 }
 .job__company {
@@ -1677,45 +1885,72 @@ button {
   font-size: 0.75rem;
   color: var(--ink-3);
 }
-.job__period {
-  font-family: var(--font-mono);
-  font-size: 0.8125rem;
-  font-variant-numeric: tabular-nums;
-  color: var(--ink-3);
-}
 .job__summary {
   font-size: 0.9375rem;
   line-height: 1.6;
   color: var(--ink-2);
-  max-width: 54ch;
+  max-width: 58ch;
   margin-bottom: 10px;
 }
 .job__link {
   color: var(--ink);
 }
 
-/* ═══════════════════════════════════════════════════════════════════════════
-   SKILLS & EDUCATION
-   ═══════════════════════════════════════════════════════════════════════════ */
-
-.skills__wrap {
-  grid-column: 2;
-  display: flex;
-  flex-direction: column;
-  gap: 20px;
+/* Drawing notes: the two engineering principles */
+.sheet__notes {
+  padding: 14px 18px 18px;
+  border-top: 1px solid var(--rule);
+  background: var(--surface-alt);
 }
-.skills__grid {
+.sheet__notes-title {
+  margin-bottom: 10px;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+}
+.notes {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 16px;
+  gap: 12px 28px;
 }
-.skill-group {
+.notes__item {
+  display: grid;
+  grid-template-columns: 2.25rem minmax(0, 1fr);
+  font-size: 0.875rem;
+  line-height: 1.55;
+  color: var(--ink-2);
+}
+.notes__n {
+  padding-top: 1px;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  color: var(--accent);
+}
+
+/* ── Stack schedule: one ruled row per discipline, tags beside its label ── */
+
+.schedule__row {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+  gap: 10px 28px;
+  padding: 16px 18px;
+  border-top: 1px solid var(--rule);
+}
+.schedule__row:first-child {
+  border-top: 0;
+}
+.schedule__key {
   display: flex;
   flex-direction: column;
-  gap: 10px;
-  padding: 16px;
-  background: var(--surface);
-  border: 1px solid var(--rule);
+  gap: 6px;
+}
+.schedule__row--lang {
+  align-items: baseline;
 }
 .skill-group__label {
   font-family: var(--font-mono);
@@ -1730,35 +1965,24 @@ button {
   line-height: 1.5;
   color: var(--ink-2);
 }
-.skill-lang {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 8px 16px;
-  padding: 14px 16px;
-  background: var(--surface);
-  border: 1px solid var(--rule);
-}
 .skill-lang__text {
   font-size: 0.9375rem;
   color: var(--ink-2);
 }
 
-#education ul {
-  grid-column: 2;
-}
+/* ── Credentials ledger ── */
+
 .record {
   display: flex;
   flex-wrap: wrap;
   justify-content: space-between;
   align-items: baseline;
   gap: 6px 18px;
-  padding-block: 16px;
+  padding: 14px 18px;
   border-top: 1px solid var(--rule);
 }
-.record:last-child {
-  border-bottom: 1px solid var(--rule);
+.record:first-child {
+  border-top: 0;
 }
 .record__title {
   font-size: 1rem;
@@ -1767,6 +1991,7 @@ button {
   display: inline-flex;
   align-items: center;
   gap: 6px;
+  min-height: 28px;
   color: var(--accent);
 }
 .record__detail {
@@ -1781,26 +2006,27 @@ button {
   color: var(--ink-3);
 }
 
-/* ═══════════════════════════════════════════════════════════════════════════
-   CONTACT & FOOTER
-   ═══════════════════════════════════════════════════════════════════════════ */
+/* ── Title block: contact fields as ruled cells ── */
 
-#contact .section__grid > div:last-child {
-  grid-column: 2;
+.contact__top {
+  padding: 20px 18px 6px;
 }
 .contact__lead {
   font-size: 1rem;
   color: var(--ink-2);
-  margin-bottom: 16px;
+  margin-bottom: 14px;
 }
 .contact__email-row {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   gap: 12px 16px;
-  margin-bottom: 24px;
+  margin-bottom: 18px;
 }
 .contact__email {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
   font-family: var(--font-display);
   font-size: clamp(1.35rem, 2.8vw, 2.1rem);
   font-weight: 600;
@@ -1811,15 +2037,20 @@ button {
 .contact__copy-hint {
   font-size: 0.875rem;
   color: var(--copper);
-  margin-bottom: 16px;
+  margin-bottom: 14px;
 }
 
 .contact__list {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 14px;
-  padding-top: 18px;
   border-top: 1px solid var(--rule);
+}
+.contact__list > div {
+  padding: 12px 18px 14px;
+  border-right: 1px solid var(--rule);
+}
+.contact__list > div:last-child {
+  border-right: 0;
 }
 .contact__list dt {
   font-family: var(--font-mono);
@@ -1835,13 +2066,31 @@ button {
   color: var(--ink);
 }
 .contact__list a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 28px;
   color: var(--accent);
 }
 .contact__cv-links {
   display: flex;
   flex-direction: column;
-  gap: 4px;
 }
+.contact__cv-links span {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+.contact__cv-links strong {
+  min-width: 2.25ch;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--ink-3);
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   FOOTER
+   ═══════════════════════════════════════════════════════════════════════════ */
 
 .site-footer {
   border-top: 1px solid var(--rule);
@@ -1878,11 +2127,11 @@ button {
   }
   .section__grid > .feature:first-of-type,
   .feature__overview,
-  .feature__detail,
+  .feature__body,
   .diagram,
   .experience__body,
   .skills__wrap,
-  #education ul,
+  .education__sheet,
   #contact .section__grid > div:last-child {
     grid-column: 1;
   }
@@ -1890,8 +2139,8 @@ button {
   .section__head {
     position: static;
   }
-  .feature__label {
-    grid-column: 1;
+  .feature__head {
+    grid-row: auto;
   }
 }
 
@@ -1941,14 +2190,43 @@ button {
 }
 
 @media (max-width: 900px) {
+  .bullets--wide,
+  .feature__split,
+  .notecards,
+  .feature__pair,
   .more__grid,
-  .skills__grid,
-  .principles,
+  .notes,
+  .schedule__row,
   .contact__list {
     grid-template-columns: 1fr;
   }
+  .contact__list > div {
+    border-right: 0;
+    border-bottom: 1px solid var(--rule);
+  }
+  .contact__list > div:last-child {
+    border-bottom: 0;
+  }
   .feature__overview {
     grid-template-columns: 1fr;
+  }
+  .feature__split-aside {
+    padding: 16px 0 0;
+    margin-top: 4px;
+    border-left: 0;
+    border-top: 1px solid var(--rule);
+  }
+  .feature__cells {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .feature__cells > div:nth-child(2n) {
+    border-right: 0;
+  }
+  .feature__cells > div:nth-child(n + 3) {
+    border-top: 1px solid var(--rule);
+  }
+  .feature__pair .feature__disclosure {
+    margin-top: 12px;
   }
   .plate__body {
     grid-template-columns: 1fr;
@@ -2009,9 +2287,14 @@ button {
   .atlas-rail__nav {
     display: grid;
     grid-template-columns: repeat(5, minmax(0, 1fr));
+    /* The desktop rule stacks five equal rows at 100% height; without this
+       reset the four empty rows stretch the mobile rail to ~177px. */
+    grid-template-rows: none;
+    height: auto;
     overflow-x: visible;
   }
   .atlas-rail__link {
+    min-height: 40px;
     padding: 8px 4px;
     font-size: 0.75rem;
     letter-spacing: 0.01em;
@@ -2062,22 +2345,74 @@ button {
   .plate__metric dt {
     font-size: 0.75rem;
   }
-  .feature__metrics {
-    grid-template-columns: 1fr;
-  }
-  .feature__metrics > div {
-    border-right: 0;
-    border-bottom: 1px solid var(--rule);
-  }
-  .feature__metrics > div:last-child {
-    border-bottom: 0;
-  }
   .diagram-step {
     grid-template-columns: 1fr;
     gap: 6px;
   }
   .diagram-step__nodes {
     grid-template-columns: 1fr;
+  }
+}
+
+/* ── Touch targets: ≥28px on every pointer (WCAG 2.5.8 asks 24), 44px on phones
+   and coarse pointers. Padding and min-height, so the hit area is the element. ── */
+
+.brand,
+.plate__jump,
+.project__award,
+.site-footer a,
+.text-link {
+  min-height: 28px;
+}
+.brand,
+.plate__jump,
+.project__award,
+.site-footer a {
+  display: inline-flex;
+  align-items: center;
+}
+.diagram__btn {
+  min-height: 34px;
+}
+
+@media (max-width: 640px), (pointer: coarse) {
+  .brand,
+  .plate__jump,
+  .project__award,
+  .site-footer a,
+  .text-link,
+  .contact__list a,
+  .record__title a,
+  .project__disclosure summary,
+  .diagram__btn {
+    min-height: 44px;
+  }
+  .icon-btn {
+    width: 44px;
+    height: 44px;
+  }
+  .lang-switch,
+  .btn--sm {
+    height: 44px;
+  }
+  .atlas-rail__link {
+    min-height: 40px;
+  }
+}
+
+@media (max-width: 480px) {
+  .brand {
+    font-size: 0.6875rem;
+    letter-spacing: 0.02em;
+  }
+  .site-header__inner {
+    gap: 8px;
+  }
+  .site-header__actions {
+    gap: 6px;
+  }
+  .header-pdf > svg:first-child {
+    display: none;
   }
 }
 

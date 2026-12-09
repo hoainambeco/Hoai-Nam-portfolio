@@ -230,8 +230,10 @@ export default function LlmGatewayDiagram({ caption }) {
       className={`diagram__btn ${simulate429 ? 'diagram__btn--active' : ''}`}
       aria-pressed={simulate429}
       onClick={() => {
+        // Starting the simulation points the inspector at the fallback target;
+        // stopping it leaves whatever the visitor has selected.
+        if (!simulate429) setSelectedId('claude');
         setSimulate429((v) => !v);
-        setSelectedId(simulate429 ? 'pool' : 'claude');
       }}
     >
       <span>{simulate429 ? t.diagramSimulate429Active : t.diagramSimulate429}</span>
@@ -244,10 +246,11 @@ export default function LlmGatewayDiagram({ caption }) {
       startId={START}
       caption={caption}
       mobileSteps={c.mobileSteps}
-      selectedSpec={
+      selectedSpec={specs[selectedId]}
+      notice={
         simulate429
           ? { title: c.failoverActiveBadge, detail: t.diagramFailoverActiveNote }
-          : specs[selectedId]
+          : undefined
       }
       extraControls={failoverBtn}
     >
@@ -282,7 +285,7 @@ export default function LlmGatewayDiagram({ caption }) {
         <g
           className={`arch-node ${selectedId === 'gateway' ? 'arch-node--selected' : ''}`}
           role="button"
-          tabIndex={0}
+          tabIndex={-1}
           aria-pressed={selectedId === 'gateway'}
           onClick={() => setSelectedId('gateway')}
           onKeyDown={(e) => {
@@ -316,7 +319,7 @@ export default function LlmGatewayDiagram({ caption }) {
         <g
           className={`arch-node ${selectedId === 'pool' ? 'arch-node--selected' : ''}`}
           role="button"
-          tabIndex={0}
+          tabIndex={-1}
           aria-pressed={selectedId === 'pool'}
           onClick={() => setSelectedId('pool')}
           onKeyDown={(e) => {

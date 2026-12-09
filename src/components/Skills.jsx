@@ -1,5 +1,6 @@
 import { useI18n } from '../lib/i18n';
 import Section from './Section';
+import Sheet from './Sheet';
 import TagList from './TagList';
 
 export default function Skills() {
@@ -10,22 +11,28 @@ export default function Skills() {
   return (
     <Section id="skills" title={t.sections.skills}>
       <div className="skills__wrap">
-        <div className="skills__grid">
-          {coreGroups.map((group) => (
-            <div key={group.key} className="skill-group">
-              <h3 className="skill-group__label">{group.label}</h3>
-              {group.summary && <p className="skill-group__summary">{group.summary}</p>}
-              <TagList items={group.items} label={group.label} />
-            </div>
-          ))}
-        </div>
+        <Sheet label={t.sheets.stack}>
+          <div className="schedule">
+            {coreGroups.map((group) => (
+              <div key={group.key} className="schedule__row">
+                <div className="schedule__key">
+                  <h3 className="skill-group__label">{group.label}</h3>
+                  {group.summary && <p className="skill-group__summary">{group.summary}</p>}
+                </div>
+                <TagList items={group.items} label={group.label} />
+              </div>
+            ))}
 
-        {langGroup && (
-          <div className="skill-lang">
-            <h3 className="skill-group__label">{langGroup.label}</h3>
-            <p className="skill-lang__text">{langGroup.items.join(' · ')}</p>
+            {langGroup && (
+              <div className="schedule__row schedule__row--lang">
+                <div className="schedule__key">
+                  <h3 className="skill-group__label">{langGroup.label}</h3>
+                </div>
+                <p className="skill-lang__text">{langGroup.items.join(' · ')}</p>
+              </div>
+            )}
           </div>
-        )}
+        </Sheet>
       </div>
     </Section>
   );

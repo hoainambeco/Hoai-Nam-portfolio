@@ -50,7 +50,7 @@ export default function Header({ theme, onToggleTheme }) {
             type="button"
             className="lang-switch"
             onClick={toggleLang}
-            aria-label={t.langSwitch.title}
+            aria-label={`EN / VI · ${t.langSwitch.title}`}
             title={t.langSwitch.title}
           >
             <span data-active={lang === 'en' || undefined}>EN</span>

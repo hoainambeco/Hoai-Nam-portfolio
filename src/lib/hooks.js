@@ -70,7 +70,8 @@ export function useActiveSection(ids) {
         return;
       }
 
-      const probe = window.innerHeight * 0.34;
+      // A section is "current" once its top crosses the middle of the viewport.
+      const probe = window.innerHeight * 0.5;
       let current = elements[0].id;
       for (const el of elements) {
         if (el.getBoundingClientRect().top <= probe) {
