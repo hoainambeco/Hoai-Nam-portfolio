@@ -3,43 +3,87 @@ import { localize } from '../../data/localize';
 import { UI } from '../../data/ui';
 
 const BASE = import.meta.env.BASE_URL;
+const DETAILED_PROJECT_IDS = new Set(['sotaagents', 'llm-gateway', 'careerviet', 'acanet']);
 
-export default function CV({ lang }) {
+export default function CV({ lang, variant = 'ats' }) {
+  const isDetailed = variant === 'detailed';
   const t = UI[lang].cv;
-  const { PROFILE, SOCIALS, EXPERIENCE, PROJECTS, SKILL_GROUPS, EDUCATION, AWARDS, cvPdf, cvPdfName } =
-    localize(lang);
+  const {
+    PROFILE,
+    SOCIALS,
+    EXPERIENCE,
+    PROJECTS,
+    SKILL_GROUPS,
+    EDUCATION,
+    AWARDS,
+    cvUrl,
+    cvPdf,
+    cvPdfName,
+    cvDetailedUrl,
+    cvDetailedPdf,
+    cvDetailedPdfName,
+  } = localize(lang);
+
   // The Vietnamese CV carries the name with its diacritics.
   const name = lang === 'vi' ? PROFILE.nameNative : PROFILE.name;
   const home = lang === 'vi' ? `${BASE}?lang=vi` : BASE;
 
-  const cvProjects = PROJECTS.filter((p) => p.cvFeatured !== false);
+  const activePdf = isDetailed ? cvDetailedPdf : cvPdf;
+  const activePdfName = isDetailed ? cvDetailedPdfName : cvPdfName;
+  const otherLang = isDetailed ? t.otherDetailed : t.other;
+  const switchVariantHref = isDetailed ? cvUrl : cvDetailedUrl;
+  const switchVariantLabel = isDetailed ? t.switchToAts : t.switchToDetailed;
+
+  const cvProjects = isDetailed
+    ? PROJECTS.filter((p) => DETAILED_PROJECT_IDS.has(p.id))
+    : PROJECTS.filter((p) => p.cvFeatured === true);
   const aiToolsGroup = SKILL_GROUPS.find((g) => g.key === 'aitools');
   const cvSkillGroups = SKILL_GROUPS.filter((g) => g.key !== 'languages' && g.key !== 'aitools');
   const languageGroup = SKILL_GROUPS.find((g) => g.key === 'languages');
 
-  const contacts = [
-    { key: 'phone', value: PROFILE.phone, href: `tel:${PROFILE.phone.replace(/\s+/g, '')}` },
+  const github = SOCIALS.find((s) => s.id === 'github');
+  const linkedin = SOCIALS.find((s) => s.id === 'linkedin');
+
+  const atsContacts = [
     { key: 'email', value: PROFILE.email, href: `mailto:${PROFILE.email}` },
-    ...SOCIALS.filter((s) => s.id !== 'email').map((s) => ({
-      key: s.id,
-      value: s.handle,
-      href: s.href,
-    })),
+    { key: 'phone', value: PROFILE.phone, href: `tel:${PROFILE.phone.replace(/\s+/g, '')}` },
+    { key: 'location', value: PROFILE.location },
+    ...(linkedin ? [{ key: 'linkedin', value: 'LinkedIn', href: linkedin.href }] : []),
+    ...(github ? [{ key: 'github', value: 'GitHub', href: github.href }] : []),
+    ...(PROFILE.portfolioUrl
+      ? [
+          {
+            key: 'portfolio',
+            value: 'Portfolio',
+            href: lang === 'vi' ? `${PROFILE.portfolioUrl}?lang=vi` : PROFILE.portfolioUrl,
+          },
+        ]
+      : []),
+  ];
+
+  const detailedContacts = [
+    { key: 'email', value: PROFILE.email, href: `mailto:${PROFILE.email}` },
+    { key: 'phone', value: PROFILE.phone, href: `tel:${PROFILE.phone.replace(/\s+/g, '')}` },
+    ...(linkedin ? [{ key: 'linkedin', value: 'LinkedIn', href: linkedin.href }] : []),
+    ...(github ? [{ key: 'github', value: 'GitHub', href: github.href }] : []),
     { key: 'location', value: PROFILE.location },
   ];
 
   return (
-    <div className="cv-page">
+    <div className={`cv-page ${isDetailed ? 'cv-page--detailed' : 'cv-page--ats'}`}>
       <header className="cv-toolbar">
         <a className="btn" href={home}>
           ← Portfolio
         </a>
-        <span className="cv-toolbar__title">{t.file}</span>
+        <span className="cv-toolbar__title">{activePdfName}</span>
         <span className="cv-toolbar__actions">
-          <a className="btn" href={`${BASE}${t.other.href}`} lang={lang === 'vi' ? 'en' : 'vi'}>
-            {t.other.label}
+          <a className="btn" href={switchVariantHref}>
+            {switchVariantLabel}
           </a>
-          <a className="btn" href={cvPdf} download={cvPdfName}>
+          <a className="btn" href={`${BASE}${otherLang.href}`} lang={lang === 'vi' ? 'en' : 'vi'}>
+            {otherLang.label}
+          </a>
+          <a className="btn" href={activePdf} download={activePdfName}>
             ↓ {t.downloadPdf}
           </a>
           <button className="btn btn--primary" onClick={() => window.print()}>
@@ -49,41 +93,66 @@ export default function CV({ lang }) {
       </header>
 
       <article className="sheet">
-        <header className="sheet__head">
-          <div className="sheet__identity">
+        {isDetailed ? (
+          <header className="sheet__head sheet__head--detailed">
+            <div className="sheet__identity">
+              <h1 className="sheet__name">{name}</h1>
+              <p className="sheet__role">{PROFILE.role}</p>
+              {PROFILE.tagline && <p className="sheet__tagline">{PROFILE.tagline}</p>}
+              {PROFILE.portfolioUrl && (
+                <a
+                  className="sheet__portfolio"
+                  href={lang === 'vi' ? `${PROFILE.portfolioUrl}?lang=vi` : PROFILE.portfolioUrl}
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  Portfolio ({PROFILE.portfolioUrl.replace(/^https?:\/\//, '').replace(/\/$/, '')})
+                </a>
+              )}
+            </div>
+            <ul className="sheet__contacts-list">
+              {detailedContacts.map((c) => (
+                <li key={c.key}>
+                  <span className="sheet__contact-key">{t.keys[c.key]}</span>
+                  {c.href ? (
+                    <a
+                      href={c.href}
+                      target={c.href.startsWith('http') ? '_blank' : undefined}
+                      rel="noreferrer"
+                    >
+                      {c.value}
+                    </a>
+                  ) : (
+                    <span>{c.value}</span>
+                  )}
+                </li>
+              ))}
+            </ul>
+          </header>
+        ) : (
+          <header className="sheet__head">
             <h1 className="sheet__name">{name}</h1>
             <p className="sheet__role">{PROFILE.role}</p>
-            {PROFILE.tagline && <p className="sheet__tagline">{PROFILE.tagline}</p>}
-            {PROFILE.portfolioUrl && (
-              <a
-                className="sheet__portfolio"
-                href={lang === 'vi' ? `${PROFILE.portfolioUrl}?lang=vi` : PROFILE.portfolioUrl}
-                target="_blank"
-                rel="noreferrer"
-              >
-                {PROFILE.portfolioUrl.replace(/^https?:\/\//, '').replace(/\/$/, '')}
-              </a>
-            )}
-          </div>
-          <ul className="sheet__contacts">
-            {contacts.map((c) => (
-              <li key={c.key}>
-                <span className="sheet__contact-key">{t.keys[c.key]}</span>
-                {c.href ? (
-                  <a
-                    href={c.href}
-                    target={c.href.startsWith('http') ? '_blank' : undefined}
-                    rel="noreferrer"
-                  >
-                    {c.value}
-                  </a>
-                ) : (
-                  <span>{c.value}</span>
-                )}
-              </li>
-            ))}
-          </ul>
-        </header>
+            <p className="sheet__contacts">
+              {atsContacts.map((c, idx) => (
+                <span className="sheet__contact-item" key={c.key}>
+                  {idx > 0 && <span className="sheet__sep"> | </span>}
+                  {c.href ? (
+                    <a
+                      href={c.href}
+                      target={c.href.startsWith('http') ? '_blank' : undefined}
+                      rel="noreferrer"
+                    >
+                      {c.value}
+                    </a>
+                  ) : (
+                    <span>{c.value}</span>
+                  )}
+                </span>
+              ))}
+            </p>
+          </header>
+        )}
 
         <Section title={t.profile}>
           <p className="sheet__prose">{PROFILE.bio.join(' ')}</p>
@@ -97,27 +166,36 @@ export default function CV({ lang }) {
               org={e.company}
               badge={e.note}
               period={e.period}
+              link={isDetailed ? undefined : e.link}
+              note={isDetailed ? undefined : e.award}
+              noteHref={isDetailed ? undefined : e.awardLink}
               bullets={e.bullets}
+              tech={isDetailed ? undefined : e.tech}
+              techLabel={t.techStack}
+              isDetailed={isDetailed}
             />
           ))}
         </Section>
 
-        <Section title={t.projects}>
-          {cvProjects.map((p) => (
-            <Entry
-              key={p.id}
-              title={p.name}
-              org={p.sub}
-              period={p.period}
-              link={p.link}
-              note={p.award}
-              noteHref={p.awardLink}
-              bullets={p.bullets}
-              tech={p.tech}
-              techLabel={t.techStack}
-            />
-          ))}
-        </Section>
+        {cvProjects.length > 0 && (
+          <Section title={isDetailed ? t.detailedProjects : t.projects}>
+            {cvProjects.map((p) => (
+              <Entry
+                key={p.id}
+                title={p.name}
+                org={p.sub}
+                period={p.period}
+                link={p.link}
+                note={p.award}
+                noteHref={p.awardLink}
+                bullets={p.bullets}
+                tech={p.tech}
+                techLabel={t.techStack}
+                isDetailed={isDetailed}
+              />
+            ))}
+          </Section>
+        )}
 
         <Section title={t.skills}>
           <ul className="sheet__skills-list">
@@ -150,7 +228,7 @@ export default function CV({ lang }) {
                 </div>
                 <p className="sheet__muted">
                   {e.degree}
-                  {e.note ? ` · ${e.note}` : ''}
+                  {e.note ? ` (${e.note})` : ''}
                 </p>
               </div>
             ))}
@@ -184,13 +262,12 @@ export default function CV({ lang }) {
 
         {languageGroup && (
           <Section title={t.languages}>
-            <p className="sheet__muted">{languageGroup.items.join(' · ')}</p>
+            <p className="sheet__muted">{languageGroup.items.join(', ')}</p>
           </Section>
         )}
 
         <footer className="sheet__foot">
-          {name} · {PROFILE.email} · {PROFILE.phone} ·{' '}
-          {SOCIALS[0].href.replace('https://', '')}
+          {name} | {PROFILE.email} | {PROFILE.phone} | GitHub
         </footer>
       </article>
     </div>
@@ -206,14 +283,26 @@ function Section({ title, children }) {
   );
 }
 
-function Entry({ title, org, badge, period, link, note, noteHref, bullets, tech, techLabel }) {
+function Entry({
+  title,
+  org,
+  badge,
+  period,
+  link,
+  note,
+  noteHref,
+  bullets,
+  tech,
+  techLabel,
+  isDetailed,
+}) {
   return (
     <div className="entry">
       <div className="entry__head">
         <h3 className="entry__title">
           {title}
-          {org && <span className="entry__org"> · {org}</span>}
-          {badge && <span className="entry__badge">({badge})</span>}
+          {org && <span className="entry__org">{isDetailed ? ` · ${org}` : ` | ${org}`}</span>}
+          {badge && <span className="entry__badge"> ({badge})</span>}
         </h3>
         <span className="entry__period">{period}</span>
       </div>
@@ -238,7 +327,7 @@ function Entry({ title, org, badge, period, link, note, noteHref, bullets, tech,
 
       <ul className="entry__bullets">
         {bullets.map((b) => (
-          <li key={b.slice(0, 28)}>{b}</li>
+          <li key={b.slice(0, 32)}>{b}</li>
         ))}
       </ul>
 

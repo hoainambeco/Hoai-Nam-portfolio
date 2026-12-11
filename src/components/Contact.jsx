@@ -102,6 +102,29 @@ export default function Contact() {
                 </span>
               </dd>
             </div>
+            <div>
+              <dt>CV ({t.cvDetailedFormatNote})</dt>
+              <dd className="contact__cv-links">
+                <span>
+                  <strong>{t.cvLangEn}</strong>
+                  <a href={CV_LINKS.en.cvDetailedUrl} target="_blank" rel="noreferrer">
+                    {t.readOnline}
+                  </a>
+                  <a href={CV_LINKS.en.cvDetailedPdf} download={CV_LINKS.en.cvDetailedPdfName}>
+                    {t.downloadPdf}
+                  </a>
+                </span>
+                <span>
+                  <strong>{t.cvLangVi}</strong>
+                  <a href={CV_LINKS.vi.cvDetailedUrl} target="_blank" rel="noreferrer">
+                    {t.readOnline}
+                  </a>
+                  <a href={CV_LINKS.vi.cvDetailedPdf} download={CV_LINKS.vi.cvDetailedPdfName}>
+                    {t.downloadPdf}
+                  </a>
+                </span>
+              </dd>
+            </div>
           </dl>
         </Sheet>
       </div>

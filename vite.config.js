@@ -12,6 +12,8 @@ export default defineConfig({
         main: fileURLToPath(new URL('./index.html', import.meta.url)),
         cv: fileURLToPath(new URL('./cv.html', import.meta.url)),
         cvVi: fileURLToPath(new URL('./cv-vi.html', import.meta.url)),
+        cvDetailed: fileURLToPath(new URL('./cv-detailed.html', import.meta.url)),
+        cvDetailedVi: fileURLToPath(new URL('./cv-detailed-vi.html', import.meta.url)),
       },
     },
   },

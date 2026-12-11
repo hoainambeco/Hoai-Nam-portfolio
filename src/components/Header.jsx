@@ -135,6 +135,56 @@ export default function Header({ theme, onToggleTheme }) {
                     <ExternalIcon />
                   </a>
                 </div>
+
+                <p className="cv-menu__meta" style={{ marginTop: 8 }}>{t.cvDetailedFormatNote}</p>
+                <div className="cv-menu__row">
+                  <span className="cv-menu__lang">{t.cvLangEn}</span>
+                  <a
+                    role="menuitem"
+                    className="cv-menu__action"
+                    href={CV_LINKS.en.cvDetailedPdf}
+                    download={CV_LINKS.en.cvDetailedPdfName}
+                    onClick={() => setCvOpen(false)}
+                  >
+                    <DownloadIcon />
+                    {t.downloadPdf}
+                  </a>
+                  <a
+                    role="menuitem"
+                    className="cv-menu__action"
+                    href={CV_LINKS.en.cvDetailedUrl}
+                    target="_blank"
+                    rel="noreferrer"
+                    onClick={() => setCvOpen(false)}
+                  >
+                    {t.readOnline}
+                    <ExternalIcon />
+                  </a>
+                </div>
+                <div className="cv-menu__row">
+                  <span className="cv-menu__lang">{t.cvLangVi}</span>
+                  <a
+                    role="menuitem"
+                    className="cv-menu__action"
+                    href={CV_LINKS.vi.cvDetailedPdf}
+                    download={CV_LINKS.vi.cvDetailedPdfName}
+                    onClick={() => setCvOpen(false)}
+                  >
+                    <DownloadIcon />
+                    {t.downloadPdf}
+                  </a>
+                  <a
+                    role="menuitem"
+                    className="cv-menu__action"
+                    href={CV_LINKS.vi.cvDetailedUrl}
+                    target="_blank"
+                    rel="noreferrer"
+                    onClick={() => setCvOpen(false)}
+                  >
+                    {t.readOnline}
+                    <ExternalIcon />
+                  </a>
+                </div>
               </div>
             )}
           </div>

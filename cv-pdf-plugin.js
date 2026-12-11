@@ -13,6 +13,8 @@ import { preview } from 'vite';
 const PAGES = [
   ['cv.html', 'Nguyen-Hoai-Nam_Software-AI-Platform-Engineer.pdf'],
   ['cv-vi.html', 'Nguyen-Hoai-Nam_Software-AI-Platform-Engineer_VI.pdf'],
+  ['cv-detailed.html', 'Nguyen-Hoai-Nam_Software-AI-Platform-Engineer_Detailed.pdf'],
+  ['cv-detailed-vi.html', 'Nguyen-Hoai-Nam_Software-AI-Platform-Engineer_Detailed_VI.pdf'],
 ];
 
 const CHROME_CANDIDATES = [

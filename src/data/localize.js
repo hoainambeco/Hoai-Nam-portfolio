@@ -10,11 +10,17 @@ const CV = {
     cvUrl: `${BASE}cv.html`,
     cvPdf: `${BASE}Nguyen-Hoai-Nam_Software-AI-Platform-Engineer.pdf`,
     cvPdfName: 'Nguyen-Hoai-Nam_Software-AI-Platform-Engineer.pdf',
+    cvDetailedUrl: `${BASE}cv-detailed.html`,
+    cvDetailedPdf: `${BASE}Nguyen-Hoai-Nam_Software-AI-Platform-Engineer_Detailed.pdf`,
+    cvDetailedPdfName: 'Nguyen-Hoai-Nam_Software-AI-Platform-Engineer_Detailed.pdf',
   },
   vi: {
     cvUrl: `${BASE}cv-vi.html`,
     cvPdf: `${BASE}Nguyen-Hoai-Nam_Software-AI-Platform-Engineer_VI.pdf`,
     cvPdfName: 'Nguyen-Hoai-Nam_Software-AI-Platform-Engineer_VI.pdf',
+    cvDetailedUrl: `${BASE}cv-detailed-vi.html`,
+    cvDetailedPdf: `${BASE}Nguyen-Hoai-Nam_Software-AI-Platform-Engineer_Detailed_VI.pdf`,
+    cvDetailedPdfName: 'Nguyen-Hoai-Nam_Software-AI-Platform-Engineer_Detailed_VI.pdf',
   },
 };
 
