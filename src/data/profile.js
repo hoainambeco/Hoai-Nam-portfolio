@@ -22,7 +22,7 @@ export const PROFILE = {
   since: 2022,
   bio: [
     'Software & AI Platform Engineer with 4+ years of experience architecting high-throughput distributed systems using NestJS microservices, Kafka (Saga/CQRS), Redis Cluster, and Elasticsearch.',
-    'Proven track record building production AI agent infrastructure—including multi-tenant MCP servers, multi-provider LLM gateways with automated failover, per-turn credit metering, and Qdrant hybrid RAG pipelines.',
+    'Proven track record building production AI agent infrastructure, including multi-tenant MCP servers, multi-provider LLM gateways with automated failover, per-turn credit metering, and Qdrant hybrid RAG pipelines.',
     'Full-stack capable across React/Next.js, TypeScript, and Docker/AWS CI/CD, owning complex products end-to-end from system design to production reliability.',
   ],
 };
@@ -279,7 +279,7 @@ export const PROJECTS = [
       { value: '429 failover', label: 'Cooldown & OAuth pool rotation' },
     ],
     bullets: [
-      'Built a standalone NestJS + Fastify proxy gateway unifying 4 upstream LLM providers (OpenAI, Anthropic Claude, Google Gemini, GitHub Copilot) behind OpenAI-, Anthropic-, and Gemini-compatible APIs with regex routing and dynamic model discovery.',
+      'Built an open-source NestJS (Fastify) proxy gateway unifying 4 upstream LLM providers (OpenAI, Anthropic Claude, Google Gemini, GitHub Copilot) behind OpenAI-, Anthropic-, and Gemini-compatible APIs with <5ms proxy routing overhead, regex routing, and dynamic model discovery.',
       'Engineered a fault-tolerant upstream credential pool featuring round-robin, sticky, and cache-first selection, automated OAuth/token refresh, 429 cooldowns, cross-provider failover chains, and in-memory thought-signature recovery for reasoning models.',
       'Developed hashed RBAC API key management on SQLite/TypeORM with sub-millisecond in-memory validation caching, boot-time migrations, and an embedded React/Vite observability console for quota and live traffic telemetry.',
       'Automated type-checked builds, migration verification, and multi-stage Docker image publishing to GHCR via GitHub Actions for single-command VPS deployment.',
@@ -461,9 +461,9 @@ export const EXPERIENCE = [
     summary:
       'Own multi-tenant AI agent infrastructure (SotaAgents) for 10+ organizations—bidirectional MCP servers, manifest-gated app backends, per-turn credit billing, and Japanese enterprise NestJS/React systems.',
     bullets: [
-      'Own core agent-platform architecture for SotaAgents across 10+ enterprise organizations—designing bidirectional MCP servers, dynamic app tool catalogs, and per-turn credit monetization.',
+      'Own core agent-platform architecture for SotaAgents across 10+ enterprise organizations — designing bidirectional MCP servers, dynamic app tool catalogs, and per-turn credit monetization.',
       'Enforce zero-trust multi-tenant security boundaries across installable app backends, combining manifest-scoped permission grants, workspace RBAC, and auditable tenant lifecycle governance.',
-      'Deliver full-stack NestJS and React/Next.js distributed systems on AWS and Docker for Japanese enterprise clients with strict API contracts and high release reliability.',
+      'Delivered full-stack NestJS and React/Next.js services on AWS and Docker for Japanese enterprise clients, enforcing strict OpenAPI contracts and zero-downtime releases.',
     ],
     tech: [
       'NestJS (Fastify)',
@@ -492,7 +492,7 @@ export const EXPERIENCE = [
       'Led the strangler-fig migration of CareerViet from a PHP monolith to 12+ NestJS microservices behind Kong Gateway—cutting p95 search latency ~35% and primary DB read load ~40%.',
     bullets: [
       'Led the strangler-fig decomposition of CareerViet’s legacy PHP monolith into 12+ domain-isolated NestJS microservices behind Kong Gateway, decoupling release cycles across engineering teams.',
-      'Modernized cross-database consistency and search infrastructure using Kafka Saga workflows, Elasticsearch, and Redis Cluster—cutting p95 search latency by ~35% and primary DB read load by ~40%.',
+      'Modernized cross-database consistency and search infrastructure using Kafka Saga workflows, Elasticsearch, and Redis Cluster — cutting p95 search latency by ~35% and primary DB read load by ~40%.',
     ],
     tech: [
       'NestJS',

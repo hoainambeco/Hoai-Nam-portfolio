@@ -13,7 +13,8 @@ export default function CV({ lang }) {
   const home = lang === 'vi' ? `${BASE}?lang=vi` : BASE;
 
   const cvProjects = PROJECTS.filter((p) => p.cvFeatured !== false);
-  const cvSkillGroups = SKILL_GROUPS.filter((g) => g.key !== 'languages');
+  const aiToolsGroup = SKILL_GROUPS.find((g) => g.key === 'aitools');
+  const cvSkillGroups = SKILL_GROUPS.filter((g) => g.key !== 'languages' && g.key !== 'aitools');
   const languageGroup = SKILL_GROUPS.find((g) => g.key === 'languages');
 
   const contacts = [
@@ -113,46 +114,54 @@ export default function CV({ lang }) {
               noteHref={p.awardLink}
               bullets={p.bullets}
               tech={p.tech}
+              techLabel={t.techStack}
             />
           ))}
         </Section>
 
         <Section title={t.skills}>
-          <div className="sheet__skills-grid">
-            {cvSkillGroups.map((g) => (
-              <div className="sheet__block" key={g.key}>
-                <h3 className="sheet__label">{g.label}</h3>
-                <ul className="chips">
-                  {g.items.map((i) => (
-                    <li className="chip" key={i}>
-                      {i}
-                    </li>
-                  ))}
-                </ul>
+          <ul className="sheet__skills-list">
+            {cvSkillGroups.map((g) => {
+              const isDevops = g.key === 'devops';
+              const label = isDevops ? t.devopsWorkflow : g.label;
+              return (
+                <li className="sheet__skill-row" key={g.key}>
+                  <strong className="sheet__skill-label">{label}: </strong>
+                  <span className="sheet__skill-items">{g.items.join(', ')}</span>
+                  {isDevops && aiToolsGroup && (
+                    <span className="sheet__skill-sub">
+                      {' '}
+                      ({t.aiWorkflow}: {aiToolsGroup.items.join(', ')})
+                    </span>
+                  )}
+                </li>
+              );
+            })}
+          </ul>
+        </Section>
+
+        <Section title={t.education}>
+          <div className="sheet__meta-list">
+            {EDUCATION.map((e) => (
+              <div className="sheet__meta-item" key={e.id}>
+                <div className="sheet__meta-head">
+                  <h3 className="sheet__entry-title">{e.school}</h3>
+                  <span className="sheet__period">{e.period}</span>
+                </div>
+                <p className="sheet__muted">
+                  {e.degree}
+                  {e.note ? ` · ${e.note}` : ''}
+                </p>
               </div>
             ))}
           </div>
         </Section>
 
-        <div className="sheet__bottom-meta">
-          <Section title={t.education}>
-            <div className="sheet__edu-list">
-              {EDUCATION.map((e) => (
-                <div className="sheet__block" key={e.id}>
-                  <div className="sheet__period">{e.period}</div>
-                  <h3 className="sheet__entry-title">{e.school}</h3>
-                  <div className="sheet__muted">{e.degree}</div>
-                  <div className="sheet__muted">{e.note}</div>
-                </div>
-              ))}
-            </div>
-          </Section>
-
-          <div>
-            <Section title={t.awards}>
-              {AWARDS.map((a) => (
-                <div className="sheet__block" key={a.id}>
-                  <div className="sheet__period">{a.year}</div>
+        <Section title={t.awards}>
+          <div className="sheet__meta-list">
+            {AWARDS.map((a) => (
+              <div className="sheet__meta-item" key={a.id}>
+                <div className="sheet__meta-head">
                   {a.href ? (
                     <a
                       className="sheet__entry-title"
@@ -165,18 +174,19 @@ export default function CV({ lang }) {
                   ) : (
                     <h3 className="sheet__entry-title">{a.title}</h3>
                   )}
-                  {a.subtitle && <div className="sheet__muted">{a.subtitle}</div>}
+                  <span className="sheet__period">{a.year}</span>
                 </div>
-              ))}
-            </Section>
-
-            {languageGroup && (
-              <Section title={t.languages}>
-                <p className="sheet__muted">{languageGroup.items.join(' · ')}</p>
-              </Section>
-            )}
+                {a.subtitle && <p className="sheet__muted">{a.subtitle}</p>}
+              </div>
+            ))}
           </div>
-        </div>
+        </Section>
+
+        {languageGroup && (
+          <Section title={t.languages}>
+            <p className="sheet__muted">{languageGroup.items.join(' · ')}</p>
+          </Section>
+        )}
 
         <footer className="sheet__foot">
           {name} · {PROFILE.email} · {PROFILE.phone} ·{' '}
@@ -196,7 +206,7 @@ function Section({ title, children }) {
   );
 }
 
-function Entry({ title, org, badge, period, link, note, noteHref, bullets, tech }) {
+function Entry({ title, org, badge, period, link, note, noteHref, bullets, tech, techLabel }) {
   return (
     <div className="entry">
       <div className="entry__head">
@@ -233,13 +243,10 @@ function Entry({ title, org, badge, period, link, note, noteHref, bullets, tech 
       </ul>
 
       {tech && tech.length > 0 && (
-        <ul className="chips">
-          {tech.map((t) => (
-            <li className="chip" key={t}>
-              {t}
-            </li>
-          ))}
-        </ul>
+        <p className="entry__tech">
+          <strong className="entry__tech-label">{techLabel}: </strong>
+          <span className="entry__tech-items">{tech.join(', ')}</span>
+        </p>
       )}
     </div>
   );

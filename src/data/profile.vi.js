@@ -162,7 +162,7 @@ export const VI = {
         { value: 'Failover 429', label: 'Cooldown & xoay vòng OAuth pool' },
       ],
       bullets: [
-        'Kiến trúc hoá proxy gateway trên NestJS + Fastify hợp nhất 4 nhà cung cấp LLM (OpenAI, Anthropic Claude, Google Gemini, GitHub Copilot) sau chuẩn API OpenAI, Anthropic, Gemini kèm định tuyến regex và tự động phát hiện model.',
+        'Xây dựng proxy gateway mã nguồn mở trên NestJS (Fastify) hợp nhất 4 nhà cung cấp LLM (OpenAI, Anthropic Claude, Google Gemini, GitHub Copilot) sau chuẩn API OpenAI, Anthropic, Gemini với độ trễ định tuyến <5ms, định tuyến regex và tự động phát hiện model.',
         'Xây dựng credential pool chịu lỗi: điều phối round-robin, sticky, cache-first, tự động làm mới OAuth/token, cooldown khi gặp 429, chuỗi failover liên nhà cung cấp và khôi phục thought-signature trên RAM cho các model suy luận.',
         'Phát triển quản lý API key băm có phân quyền RBAC trên SQLite/TypeORM với cache xác thực <1ms trên bộ nhớ, tự chạy migration khi khởi động và dashboard quan sát lưu lượng React/Vite nhúng sẵn.',
         'Tự động hoá kiểm tra kiểu, xác thực migration và xuất bản multi-stage Docker image lên GHCR qua GitHub Actions giúp triển khai VPS chỉ với một lệnh.',
@@ -272,7 +272,7 @@ export const VI = {
       bullets: [
         'Làm chủ kiến trúc nền tảng AI & Agent cho SotaAgents phục vụ 10+ tổ chức doanh nghiệp — thiết kế MCP server hai chiều, danh mục công cụ động từ app và hệ thống tính phí credit theo lượt.',
         'Thiết lập biên bảo mật đa tenant theo mô hình zero-trust trên các app backend độc lập, kết hợp cấp quyền theo manifest, RBAC cấp workspace và quản trị vòng đời dữ liệu đạt chuẩn kiểm toán.',
-        'Thiết kế và bàn giao các hệ thống phân tán full-stack trên NestJS, React/Next.js, Docker và AWS cho khách hàng doanh nghiệp Nhật Bản với hợp đồng API chặt chẽ và độ tin cậy phát hành cao.',
+        'Thiết kế và bàn giao các dịch vụ full-stack NestJS và React/Next.js trên AWS và Docker cho khách hàng doanh nghiệp Nhật Bản, áp dụng chặt chẽ chuẩn OpenAPI và triển khai zero-downtime.',
       ],
     },
     igbsoft: {

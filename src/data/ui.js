@@ -136,6 +136,9 @@ export const UI = {
       education: 'Education',
       awards: 'Awards',
       languages: 'Languages',
+      techStack: 'Tech Stack',
+      devopsWorkflow: 'DevOps, Cloud & Developer Workflow',
+      aiWorkflow: 'AI-assisted workflow',
     },
   },
 
@@ -277,6 +280,9 @@ export const UI = {
       education: 'Học vấn',
       awards: 'Giải thưởng',
       languages: 'Ngoại ngữ',
+      techStack: 'Công nghệ',
+      devopsWorkflow: 'DevOps, Đám mây & Quy trình phát triển',
+      aiWorkflow: 'Công cụ AI hỗ trợ',
     },
   },
 };

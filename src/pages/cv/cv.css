@@ -1,9 +1,8 @@
 /* ═══════════════════════════════════════════════════════════════════════════
-   CV — a printable document. The page chrome is light like the portfolio; the
-   sheet itself is paper, so what you see is what comes out of the printer.
-   IMPORTANT: Avoid `position: relative` / `position: absolute` inside `.sheet`
-   so Chromium's Skia PDF painter emits text strictly in top-to-bottom DOM order
-   for ATS parsers.
+   CV — strict single-column ATS-compliant printable document (2 A4 pages).
+   Avoid multi-column grids, floats, and `position: relative` / `absolute`
+   inside `.sheet` so Chromium's Skia PDF painter emits text strictly in
+   top-to-bottom DOM reading order for ATS parsers.
    ═══════════════════════════════════════════════════════════════════════════ */
 
 /* ── page shell (self-contained: the portfolio stylesheet is not loaded) ─── */
@@ -136,11 +135,11 @@ button {
   gap: 8px;
 }
 
-/* ── the sheet (matches print layout so screen == paper) ─────────────────── */
+/* ── the sheet (single-column, matches print layout) ─────────────────────── */
 .sheet {
-  max-width: 860px;
+  max-width: 840px;
   margin: 26px auto 0;
-  padding: 44px 48px 36px;
+  padding: 40px 48px 36px;
   background: var(--paper);
   color: var(--ink);
   border: 1px solid var(--line);
@@ -215,7 +214,7 @@ button {
 }
 
 .sheet__section {
-  margin-top: 22px;
+  margin-top: 20px;
 }
 
 .sheet__section-title {
@@ -225,60 +224,65 @@ button {
   text-transform: uppercase;
   color: var(--mark);
   padding-bottom: 5px;
-  margin-bottom: 12px;
+  margin-bottom: 10px;
   border-bottom: 1px solid var(--line);
 }
 
 .sheet__prose {
   font-size: 13.5px;
-  line-height: 1.65;
+  line-height: 1.62;
   color: var(--ink-soft);
 }
 
-.sheet__skills-grid {
+/* ── single-column skills list ───────────────────────────────────────────── */
+.sheet__skills-list {
+  list-style: none;
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 14px 28px;
+  gap: 6px;
 }
 
-.sheet__bottom-meta {
-  display: grid;
-  grid-template-columns: 1.35fr 1fr;
-  gap: 0 32px;
-  align-items: start;
+.sheet__skill-row {
+  font-size: 13px;
+  line-height: 1.55;
+  color: var(--ink-soft);
 }
 
-.sheet__edu-list {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 12px 20px;
-}
-
-.sheet__block + .sheet__block {
-  margin-top: 12px;
-}
-.sheet__skills-grid .sheet__block + .sheet__block,
-.sheet__edu-list .sheet__block + .sheet__block {
-  margin-top: 0;
-}
-
-.sheet__label {
-  font-size: 12.5px;
+.sheet__skill-label {
   font-weight: 600;
   color: var(--ink);
-  margin-bottom: 6px;
+}
+
+.sheet__skill-sub {
+  color: var(--ink-mute);
+}
+
+/* ── single-column education & awards ────────────────────────────────────── */
+.sheet__meta-list {
+  display: grid;
+  gap: 10px;
+}
+
+.sheet__meta-item {
+  break-inside: avoid;
+}
+
+.sheet__meta-head {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 14px;
+  align-items: baseline;
+  justify-content: space-between;
 }
 
 .sheet__period {
   font-family: var(--font-mono);
-  font-size: 11px;
+  font-size: 11.5px;
   color: var(--ink-mute);
+  white-space: nowrap;
 }
 
 .sheet__entry-title {
-  display: block;
-  margin-top: 1px;
-  font-size: 13px;
+  font-size: 13.5px;
   font-weight: 600;
   line-height: 1.35;
   color: var(--ink);
@@ -290,8 +294,8 @@ a.sheet__entry-title:hover {
 
 .sheet__muted {
   margin-top: 2px;
-  font-size: 12.5px;
-  line-height: 1.45;
+  font-size: 13px;
+  line-height: 1.5;
   color: var(--ink-soft);
 }
 
@@ -305,14 +309,14 @@ a.sheet__entry-title:hover {
   text-align: center;
 }
 
-/* ── entries ─────────────────────────────────────────────────────────────── */
+/* ── entries (experience & selected projects) ────────────────────────────── */
 .entry {
   padding-left: 14px;
   border-left: 2px solid var(--line);
   break-inside: avoid;
 }
 .entry + .entry {
-  margin-top: 16px;
+  margin-top: 14px;
 }
 
 .entry__head {
@@ -374,7 +378,7 @@ a.sheet__entry-title:hover {
 /* Normal-flow grid bullets (NO position: relative) for clean PDF/ATS stream */
 .entry__bullets {
   list-style: none;
-  margin: 6px 0 0;
+  margin: 5px 0 0;
   display: grid;
   gap: 4px;
 }
@@ -382,7 +386,7 @@ a.sheet__entry-title:hover {
   display: grid;
   grid-template-columns: 13px minmax(0, 1fr);
   font-size: 13px;
-  line-height: 1.58;
+  line-height: 1.56;
   color: var(--ink-soft);
 }
 .entry__bullets li::before {
@@ -390,26 +394,22 @@ a.sheet__entry-title:hover {
   color: var(--ink-mute);
 }
 
-.entry .chips {
-  margin-top: 8px;
+.entry__tech {
+  margin-top: 6px;
+  font-size: 12px;
+  line-height: 1.48;
+  color: var(--ink-mute);
 }
 
-.chips {
-  list-style: none;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 5px;
-}
-
-.chip {
-  padding: 2px 7px;
-  font-family: var(--font-mono);
-  font-size: 10.5px;
-  line-height: 1.5;
+.entry__tech-label {
+  font-weight: 600;
   color: var(--ink-soft);
-  border: 1px solid var(--line);
-  border-radius: 4px;
-  background: #f7f9fa;
+}
+
+.entry__tech-items {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--ink-soft);
 }
 
 /* ── responsive (screen only — A4 print width is ~706px!) ────────────────── */
@@ -419,15 +419,6 @@ a.sheet__entry-title:hover {
     padding: 26px 20px 24px;
     border-radius: 6px;
   }
-  .sheet__skills-grid,
-  .sheet__bottom-meta,
-  .sheet__edu-list {
-    grid-template-columns: 1fr;
-  }
-  .sheet__skills-grid .sheet__block + .sheet__block,
-  .sheet__edu-list .sheet__block + .sheet__block {
-    margin-top: 10px;
-  }
   .cv-toolbar__title {
     display: none;
   }
@@ -436,7 +427,7 @@ a.sheet__entry-title:hover {
 /* ── print: tuned to land cleanly on two A4 pages with crisp readability ─── */
 @page {
   size: A4;
-  margin: 8mm 10.5mm;
+  margin: 9mm 11mm;
 }
 
 @media print {
@@ -463,20 +454,23 @@ a.sheet__entry-title:hover {
   }
   .sheet__section {
     break-inside: auto;
-    margin-top: 9.5px;
+    margin-top: 10px;
   }
   .sheet__section-title,
   .sheet__head,
-  .sheet__block,
-  .entry__head {
+  .entry__head,
+  .sheet__meta-head {
     break-after: avoid;
   }
   .entry,
-  .sheet__block {
+  .sheet__meta-item {
     break-inside: avoid;
   }
 
   /* Avoid extra letter-spacing in print so PDF text extractors keep words whole */
+  .sheet__head {
+    padding-bottom: 8px;
+  }
   .sheet__name {
     font-size: 20.5px;
     letter-spacing: normal;
@@ -508,9 +502,6 @@ a.sheet__entry-title:hover {
     width: 58px;
     font-size: 9.75px;
   }
-  .sheet__head {
-    padding-bottom: 8px;
-  }
   .sheet__section-title {
     font-size: 9.75px;
     letter-spacing: 0.04em;
@@ -518,80 +509,70 @@ a.sheet__entry-title:hover {
     margin-bottom: 6px;
   }
   .sheet__prose {
-    font-size: 10.25px;
+    font-size: 10px;
     line-height: 1.44;
   }
   .entry {
-    padding-left: 11px;
+    padding-left: 10px;
   }
   .entry + .entry {
-    margin-top: 6.5px;
+    margin-top: 7px;
   }
   .entry__title {
-    font-size: 11px;
-    line-height: 1.28;
+    font-size: 10.75px;
+    line-height: 1.3;
   }
   .entry__badge {
-    font-size: 9.75px;
+    font-size: 9.5px;
   }
-  .entry__period {
-    font-size: 9.75px;
+  .entry__period,
+  .sheet__period {
+    font-size: 9.5px;
+    line-height: 1.3;
   }
   .entry__submeta {
     margin-top: 1px;
   }
   .entry__link,
   .entry__note {
-    font-size: 9.75px;
+    font-size: 9.5px;
     line-height: 1.28;
   }
   .entry__bullets {
     margin-top: 3px;
-    gap: 1.75px;
+    gap: 2px;
   }
   .entry__bullets li {
     grid-template-columns: 10px minmax(0, 1fr);
-    font-size: 10px;
+    font-size: 9.75px;
     line-height: 1.4;
   }
-  .entry .chips {
-    margin-top: 4px;
+  .entry__tech {
+    margin-top: 3.5px;
+    font-size: 9.25px;
+    line-height: 1.36;
   }
-  .chips {
+  .entry__tech-items {
+    font-size: 8.75px;
+  }
+  .sheet__skills-list {
     gap: 3px;
   }
-  .chip {
-    font-size: 8.75px;
-    line-height: 1.38;
-    padding: 0 5px;
+  .sheet__skill-row {
+    font-size: 9.75px;
+    line-height: 1.4;
   }
-  .sheet__skills-grid {
-    grid-template-columns: 1fr 1fr;
-    gap: 6px 20px;
-  }
-  .sheet__label {
-    font-size: 10px;
-    margin-bottom: 2.5px;
-  }
-  .sheet__bottom-meta {
-    grid-template-columns: 1.35fr 1fr;
-    gap: 0 22px;
-  }
-  .sheet__bottom-meta > div .sheet__section + .sheet__section {
-    margin-top: 7px;
-  }
-  .sheet__edu-list {
-    grid-template-columns: 1fr 1fr;
-    gap: 6px 14px;
+  .sheet__meta-list {
+    gap: 5px;
   }
   .sheet__entry-title {
     font-size: 10.25px;
-    line-height: 1.32;
+    line-height: 1.3;
   }
-  .sheet__muted,
-  .sheet__period {
+  .sheet__muted {
+    margin-top: 1px;
     font-size: 9.5px;
-    line-height: 1.34;
+    line-height: 1.36;
   }
   a {
     text-decoration: none;
