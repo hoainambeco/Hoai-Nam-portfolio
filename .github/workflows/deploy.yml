@@ -1,16 +1,18 @@
 name: Deploy to GitHub Pages
 
-# Publishes four versions side by side:
-#   v1 (master)                         → https://hoainambeco.github.io/Hoai-Nam-portfolio/
-#   v2 (feature/new-portfolio-3d)       → https://hoainambeco.github.io/Hoai-Nam-portfolio/v2/
-#   v3 (feature/professional-portfolio) → https://hoainambeco.github.io/Hoai-Nam-portfolio/v3/
-#   v4 (feature/portfolio-v4)           → https://hoainambeco.github.io/Hoai-Nam-portfolio/v4/
-# All four are rebuilt on every push, so this file must be identical on all four
+# Publishes five versions side by side, with v5 as the default at the root:
+#   v5 (feature/professional-portfolio-v2) → https://hoainambeco.github.io/Hoai-Nam-portfolio/   (default)
+#   v1 (master)                            → https://hoainambeco.github.io/Hoai-Nam-portfolio/v1/
+#   v2 (feature/new-portfolio-3d)          → https://hoainambeco.github.io/Hoai-Nam-portfolio/v2/
+#   v3 (feature/professional-portfolio)    → https://hoainambeco.github.io/Hoai-Nam-portfolio/v3/
+#   v4 (feature/portfolio-v4)              → https://hoainambeco.github.io/Hoai-Nam-portfolio/v4/
+#   v5 (feature/professional-portfolio-v2) → https://hoainambeco.github.io/Hoai-Nam-portfolio/v5/
+# All five are rebuilt on every push, so this file must be identical on all five
 # branches — otherwise a push to a branch holding an older copy wipes a version.
 
 on:
   push:
-    branches: [master, feature/new-portfolio-3d, feature/professional-portfolio, feature/portfolio-v4]
+    branches: [master, feature/new-portfolio-3d, feature/professional-portfolio, feature/portfolio-v4, feature/professional-portfolio-v2]
   workflow_dispatch:
 
 permissions:
@@ -25,6 +27,7 @@ env:
   V2_REF: feature/new-portfolio-3d
   V3_REF: feature/professional-portfolio
   V4_REF: feature/portfolio-v4
+  V5_REF: feature/professional-portfolio-v2
   BASE: /Hoai-Nam-portfolio/
 
 jobs:
@@ -55,6 +58,12 @@ jobs:
           ref: ${{ env.V4_REF }}
           path: v4
 
+      - name: Checkout v5
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ env.V5_REF }}
+          path: v5
+
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
@@ -65,24 +74,36 @@ jobs:
             v2/package-lock.json
             v3/package-lock.json
             v4/package-lock.json
+            v5/package-lock.json
 
-      - name: Build v1 → /
-        working-directory: v1
+      # The root build empties site/, so it must run before the subfolders.
+      - name: Build v5 → / (default)
+        working-directory: v5
         run: |
           npm ci
           npx vite build --base="$BASE" --outDir ../site --emptyOutDir
 
-      - name: Build v2 → /v2/
-        working-directory: v2
-        run: |
-          npm ci
-          npx vite build --base="${BASE}v2/" --outDir ../site/v2 --emptyOutDir
+      - name: Build v5 → /v5/
+        working-directory: v5
+        run: npx vite build --base="${BASE}v5/" --outDir ../site/v5 --emptyOutDir
 
       - name: Build v3 → /v3/
         working-directory: v3
         run: |
           npm ci
           npx vite build --base="${BASE}v3/" --outDir ../site/v3 --emptyOutDir
+
+      - name: Build v1 → /v1/
+        working-directory: v1
+        run: |
+          npm ci
+          npx vite build --base="${BASE}v1/" --outDir ../site/v1 --emptyOutDir
+
+      - name: Build v2 → /v2/
+        working-directory: v2
+        run: |
+          npm ci
+          npx vite build --base="${BASE}v2/" --outDir ../site/v2 --emptyOutDir
 
       # v4 is Next.js (static export to out/). BASE_PATH has no trailing slash.
       - name: Build v4 → /v4/
