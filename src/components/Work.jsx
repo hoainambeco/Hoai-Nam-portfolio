@@ -45,7 +45,7 @@ function List({ items, className, label }) {
 }
 
 // Each featured system is composed for what it is, not poured into one mould:
-// the platform leads with its capability sheet, the open-source tool splits
+// the platform leads with its capability sheet, the gateway tool splits
 // what I built from what it does, and the case file reads as a title block.
 const VARIANT = {
   sotaagents: 'platform',

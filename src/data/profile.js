@@ -181,7 +181,7 @@ export const PROJECTS = [
     ],
     featured: true,
     cvFeatured: false,
-    link: 'https://sotaagents.ai/',
+    link: 'https://ldp.sotaagents.ai/',
     summary:
       'Multi-tenant enterprise AI workspace serving 10+ organizations, unifying Claude, GPT, and Gemini with hybrid RAG, installable apps, and bidirectional MCP tools.',
     metrics: [
@@ -247,14 +247,14 @@ export const PROJECTS = [
   {
     id: 'llm-gateway',
     name: 'LLM Gateway Proxy',
-    org: 'Personal Project',
-    sub: 'Self-hosted Multi-Provider LLM Gateway',
+    org: 'SotaTek JSC · Internal',
+    sub: 'Internal Multi-Provider LLM Gateway',
     period: '09/2026 - Present',
-    role: 'Creator & Sole Developer',
+    role: 'Creator & Core Developer',
     duties: [
-      'Sole author handling design, implementation, tests, documentation, and releases.',
+      'Designed, implemented, and maintain the internal multi-provider LLM gateway architecture.',
       'Built both the NestJS proxy gateway and its embedded React monitoring console.',
-      'Automated Docker image builds to GHCR via GitHub Actions.',
+      'Automated CI checks and multi-stage Docker container builds for internal deployment.',
     ],
     features: [
       'One endpoint exposing OpenAI-, Anthropic-, and Gemini-compatible APIs.',
@@ -265,9 +265,8 @@ export const PROJECTS = [
     ],
     featured: true,
     cvFeatured: true,
-    link: 'https://github.com/hoainambeco/llm-gateway-proxy',
     summary:
-      'Self-hosted NestJS + Fastify gateway exposing unified OpenAI, Anthropic, and Gemini APIs across 4 LLM providers with regex routing and automatic failover.',
+      'Internal NestJS + Fastify LLM gateway exposing unified OpenAI, Anthropic, and Gemini APIs across 4 LLM providers with regex routing and automatic failover.',
     metrics: [
       { value: '4 upstreams', label: 'OpenAI, Claude, Gemini & Copilot' },
       { value: '<1ms cache', label: 'In-memory RBAC key validation' },
@@ -277,7 +276,7 @@ export const PROJECTS = [
       'Built a NestJS (Fastify) LLM proxy unifying OpenAI, Claude, Gemini, and GitHub Copilot behind compatible APIs with <5ms routing overhead.',
       'Implemented credential pooling with round-robin/sticky routing, automatic OAuth refresh, 429 cooldowns, and cross-provider failover.',
       'Added hashed RBAC API keys on SQLite/TypeORM with <1ms in-memory caching and an embedded React console for live traffic and quotas.',
-      'Set up GitHub Actions for type-checking, migration checks, and multi-stage Docker releases to GHCR.',
+      'Automated type-checking, migration checks, and multi-stage Docker builds for internal deployment.',
     ],
     tech: [
       'NestJS',
@@ -451,7 +450,7 @@ export const EXPERIENCE = [
     current: true,
     projectId: 'sotaagents',
     projectLabel: 'SotaAgents architecture',
-    link: 'https://sotaagents.ai/',
+    link: 'https://ldp.sotaagents.ai/',
     summary:
       'Build and maintain SotaAgents, a multi-tenant AI platform for 10+ organizations, alongside NestJS/React systems for Japanese enterprise clients.',
     bullets: [

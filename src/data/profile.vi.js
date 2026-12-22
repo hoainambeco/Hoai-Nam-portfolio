@@ -139,13 +139,13 @@ export const VI = {
       ],
     },
     'llm-gateway': {
-      org: 'Dự án cá nhân',
-      sub: 'LLM Gateway tự host đa nhà cung cấp',
-      role: 'Tác giả',
+      org: 'SotaTek JSC · Dự án nội bộ',
+      sub: 'LLM Gateway nội bộ đa nhà cung cấp',
+      role: 'Tác giả & Phát triển chính',
       duties: [
-        'Tác giả duy nhất: thiết kế, lập trình, kiểm thử, viết tài liệu và phát hành.',
+        'Thiết kế, triển khai và vận hành kiến trúc LLM gateway nội bộ đa nhà cung cấp.',
         'Xây dựng cả gateway NestJS lẫn trang web giám sát bằng React.',
-        'Tự động đóng gói Docker image lên GHCR qua GitHub Actions.',
+        'Tự động hoá kiểm tra CI và đóng gói Docker image phục vụ triển khai nội bộ.',
       ],
       features: [
         'Một endpoint cung cấp API tương thích OpenAI, Anthropic và Gemini.',
@@ -155,7 +155,7 @@ export const VI = {
         'Web console tích hợp xem hạn mức và lưu lượng trực tiếp.',
       ],
       summary:
-        'Gateway NestJS + Fastify tự host cung cấp API chuẩn OpenAI, Anthropic và Gemini cho 4 nhà cung cấp LLM với định tuyến regex và tự động failover.',
+        'Gateway NestJS + Fastify nội bộ cung cấp API chuẩn OpenAI, Anthropic và Gemini cho 4 nhà cung cấp LLM với định tuyến regex và tự động failover.',
       metrics: [
         { value: '4 nhà cung cấp', label: 'OpenAI, Claude, Gemini & Copilot' },
         { value: 'Cache <1ms', label: 'Xác thực RBAC key trên RAM' },
@@ -165,7 +165,7 @@ export const VI = {
         'Xây dựng LLM proxy bằng NestJS (Fastify) hợp nhất OpenAI, Claude, Gemini và GitHub Copilot sau API chuẩn với độ trễ định tuyến <5ms.',
         'Triển khai pool tài khoản với điều phối round-robin/sticky, tự làm mới OAuth, cooldown khi gặp 429 và failover sang nhà cung cấp khác.',
         'Phát triển quản lý API key băm có phân quyền RBAC trên SQLite/TypeORM (cache xác thực <1ms trên RAM) và web console React xem lưu lượng.',
-        'Thiết lập GitHub Actions tự động kiểm tra kiểu, chạy migration check và xuất Docker image lên GHCR.',
+        'Tự động hoá kiểm tra kiểu, migration check và đóng gói Docker multi-stage cho triển khai nội bộ.',
       ],
     },
     careerviet: {
