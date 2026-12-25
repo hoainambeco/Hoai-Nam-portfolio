@@ -24,11 +24,6 @@ export const VI = {
       degree: 'Cử nhân Công nghệ Thông tin',
       note: 'Tốt nghiệp loại Khá',
     },
-    fpt: {
-      school: 'Cao đẳng FPT Polytechnic',
-      degree: 'Cao đẳng Lập trình Mobile',
-      note: 'Tốt nghiệp loại Giỏi',
-    },
   },
 
   skills: {

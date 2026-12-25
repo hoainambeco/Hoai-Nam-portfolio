@@ -41,13 +41,6 @@ export const EDUCATION = [
     degree: 'Bachelor of Information Technology',
     note: 'Good',
   },
-  {
-    id: 'fpt',
-    period: '2020 - 2022',
-    school: 'FPT Polytechnic College',
-    degree: 'Diploma in Mobile Programming',
-    note: 'Graduated with Distinction',
-  },
 ];
 
 export const SKILL_GROUPS = [

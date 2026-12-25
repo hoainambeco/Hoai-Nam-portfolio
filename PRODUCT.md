@@ -41,7 +41,7 @@ End-to-end engineering ownership bridging high-throughput distributed systems (N
 
 - **Career history (`src/data/profile.js`, `src/data/profile.vi.js`):** SotaTek JSC (2026–Present), IGB Soft JSC (2025–2026), DATH Solutions JSC (2024–2025), Bytesoft Vietnam JSC (2022–2024).
 - **Projects & architecture diagrams:** 6 projects (SotaAgents, LLM Gateway Proxy, CareerViet, Acanet, BOffice, Bvote) and 3 bilingual SVG architecture diagrams (`src/components/SotaAgentsDiagram.jsx`, `src/components/LlmGatewayDiagram.jsx`, `src/components/CareerVietDiagram.jsx`).
-- **Education & awards:** University of Transport and Communications (UTC), FPT Polytechnic College; Runner-up — Movement Olympus Hackathon (2024).
+- **Education & awards:** University of Transport and Communications (UTC); Runner-up — Movement Olympus Hackathon (2024).
 - **Assets:** `public/favicon.svg`, `public/og.png`.
 - **Absences:** No third-party testimonials, client quotes, or unverified benchmarks exist; future work must not fabricate them.
 
