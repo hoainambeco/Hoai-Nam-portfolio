@@ -6,8 +6,7 @@ export const PROFILE = {
   name: 'Nguyen Hoai Nam',
   handle: 'hoainambeco',
   role: 'Software & AI Platform Engineer',
-  headline:
-    'NestJS & Kafka backend systems and multi-tenant AI agent infrastructure (MCP, LLM gateways, hybrid RAG).',
+  headline: 'NestJS & Kafka backend systems and multi-tenant AI agent infrastructure (MCP, LLM gateways, hybrid RAG).',
   roles: [
     'Software & AI Platform Engineer',
     'NestJS / Node.js Microservices',
@@ -37,24 +36,9 @@ export const STATS = [
 ];
 
 export const SOCIALS = [
-  {
-    id: 'github',
-    label: 'GitHub',
-    handle: '@hoainambeco',
-    href: 'https://github.com/hoainambeco',
-  },
-  {
-    id: 'linkedin',
-    label: 'LinkedIn',
-    handle: 'in/namnguyen1024',
-    href: 'https://www.linkedin.com/in/namnguyen1024/',
-  },
-  {
-    id: 'email',
-    label: 'Email',
-    handle: 'namxg1@gmail.com',
-    href: 'mailto:namxg1@gmail.com',
-  },
+  { id: 'github', label: 'GitHub', handle: '@hoainambeco', href: 'https://github.com/hoainambeco' },
+  { id: 'linkedin', label: 'LinkedIn', handle: 'in/namnguyen1024', href: 'https://www.linkedin.com/in/namnguyen1024/' },
+  { id: 'email', label: 'Email', handle: 'namxg1@gmail.com', href: 'mailto:namxg1@gmail.com' },
 ];
 
 export const CV_URL = `${import.meta.env.BASE_URL}cv.html`;
@@ -75,14 +59,7 @@ export const SKILL_GROUPS = [
     label: 'Languages',
     summary:
       'Languages used in production across backend, frontend, databases, and smart contracts.',
-    items: [
-      'TypeScript',
-      'JavaScript',
-      'SQL / PL/SQL',
-      'Solidity',
-      'Move',
-      'HTML / CSS',
-    ],
+    items: ['TypeScript', 'JavaScript', 'SQL / PL/SQL', 'Solidity', 'Move', 'HTML / CSS'],
   },
   {
     key: 'backend',
@@ -90,14 +67,8 @@ export const SKILL_GROUPS = [
     summary:
       '4+ years building production APIs and distributed backends in Node.js and TypeScript, using NestJS microservices, Kafka (Saga/CQRS), WebSockets, and BullMQ.',
     items: [
-      'Node.js',
-      'NestJS (Express / Fastify)',
-      'Microservices',
-      'Kafka (Saga / CQRS)',
-      'BullMQ / Bull',
-      'REST / GraphQL',
-      'WebSockets',
-      'Kong API Gateway',
+      'Node.js', 'NestJS (Express / Fastify)', 'Microservices', 'Kafka (Saga / CQRS)',
+      'BullMQ / Bull', 'REST / GraphQL', 'WebSockets', 'Kong API Gateway',
     ],
   },
   {
@@ -106,15 +77,8 @@ export const SKILL_GROUPS = [
     summary:
       'Production AI platform work: multi-tenant MCP servers, multi-provider LLM gateways with failover and quota rotation, hybrid RAG, credit metering, and guardrails.',
     items: [
-      'MCP (Model Context Protocol)',
-      'LLM Gateway & Failover',
-      'OpenAI / Claude / Gemini APIs',
-      'Vercel AI SDK',
-      'Hybrid RAG',
-      'Qdrant',
-      'pgvector',
-      'LangChain',
-      'Tool Calling & Guardrails',
+      'MCP (Model Context Protocol)', 'LLM Gateway & Failover', 'OpenAI / Claude / Gemini APIs',
+      'Vercel AI SDK', 'Hybrid RAG', 'Qdrant', 'pgvector', 'LangChain', 'Tool Calling & Guardrails',
     ],
   },
   {
@@ -122,16 +86,7 @@ export const SKILL_GROUPS = [
     label: 'Databases, Caching & Search',
     summary:
       'Relational and NoSQL storage, Redis Cluster caching, and real-time search sync with Elasticsearch and OpenSearch.',
-    items: [
-      'PostgreSQL',
-      'MongoDB',
-      'MySQL',
-      'Oracle PL/SQL',
-      'Redis Cluster',
-      'Elasticsearch',
-      'OpenSearch',
-      'SQLite / TypeORM',
-    ],
+    items: ['PostgreSQL', 'MongoDB', 'MySQL', 'Oracle PL/SQL', 'Redis Cluster', 'Elasticsearch', 'OpenSearch', 'SQLite / TypeORM'],
   },
   {
     key: 'aitools',
@@ -145,42 +100,21 @@ export const SKILL_GROUPS = [
     label: 'DevOps & Cloud',
     summary:
       'Dockerized deployments, CI/CD pipelines with GitHub Actions and GitLab Runner, AWS operations, and Nginx reverse proxies.',
-    items: [
-      'Docker',
-      'AWS (EC2, ECR, S3, CloudWatch)',
-      'GitHub Actions',
-      'GitLab CI/CD',
-      'Nginx',
-      'Linux',
-    ],
+    items: ['Docker', 'AWS (EC2, ECR, S3, CloudWatch)', 'GitHub Actions', 'GitLab CI/CD', 'Nginx', 'Linux'],
   },
   {
     key: 'frontend',
     label: 'Frontend & Web',
     summary:
       'Type-safe SPA and SSR interfaces built with React and Next.js, including admin consoles, traffic dashboards, and embeddable SDKs.',
-    items: [
-      'React.js',
-      'Next.js',
-      'TanStack Query',
-      'Zustand / Redux',
-      'TailwindCSS',
-      'Vite',
-    ],
+    items: ['React.js', 'Next.js', 'TanStack Query', 'Zustand / Redux', 'TailwindCSS', 'Vite'],
   },
   {
     key: 'blockchain',
     label: 'Blockchain / Web3',
     summary:
       'Smart contracts deployed on BNB Chain and Aptos/Movement with Merkle-proof reward claims and off-chain payout workers.',
-    items: [
-      'Solidity',
-      'Move (Aptos / Movement)',
-      'Ethers.js / Web3.js',
-      'Merkle-Proof Claims',
-      'BNB Chain',
-      'Telegram MiniApp',
-    ],
+    items: ['Solidity', 'Move (Aptos / Movement)', 'Ethers.js / Web3.js', 'Merkle-Proof Claims', 'BNB Chain', 'Telegram MiniApp'],
   },
   {
     key: 'languages',
@@ -208,20 +142,7 @@ export const PROJECTS = [
       'Secured third-party app execution using manifest permission grants, 60s HMAC-signed embed tickets, and strict tool schema checks.',
       'Built cascading tenant deletion across workspaces, chats, MCP registries, and billing records with audit logs and RBAC checks.',
     ],
-    tech: [
-      'NestJS (Fastify)',
-      'MCP',
-      'Qdrant',
-      'Vercel AI SDK',
-      'MongoDB',
-      'Redis',
-      'BullMQ',
-      'React.js',
-      'TanStack Query',
-      'Zustand',
-      'Zod',
-      'AWS S3',
-    ],
+    tech: ['NestJS (Fastify)', 'MCP', 'Qdrant', 'Vercel AI SDK', 'MongoDB', 'Redis', 'BullMQ', 'React.js', 'TanStack Query', 'Zustand', 'Zod', 'AWS S3'],
   },
   {
     id: 'llm-gateway',
@@ -239,18 +160,7 @@ export const PROJECTS = [
       'Added hashed RBAC API keys on SQLite/TypeORM with <1ms in-memory caching and an embedded React console for live traffic and quotas.',
       'Automated type-checking, migration checks, and multi-stage Docker builds for internal deployment.',
     ],
-    tech: [
-      'NestJS',
-      'Fastify',
-      'TypeScript',
-      'TypeORM',
-      'SQLite',
-      'WebSockets',
-      'React.js',
-      'Vite',
-      'Docker',
-      'GitHub Actions',
-    ],
+    tech: ['NestJS', 'Fastify', 'TypeScript', 'TypeORM', 'SQLite', 'WebSockets', 'React.js', 'Vite', 'Docker', 'GitHub Actions'],
   },
   {
     id: 'careerviet',
@@ -268,18 +178,7 @@ export const PROJECTS = [
       'Migrated job search from Apache Solr to Elasticsearch with real-time sync, cutting p95 search latency by ~35%.',
       'Added Redis Cluster caching and Kong rate limiting, reducing primary database read load by ~40%.',
     ],
-    tech: [
-      'NestJS',
-      'Microservices',
-      'Kafka (Saga)',
-      'Redis Cluster',
-      'Elasticsearch',
-      'PostgreSQL',
-      'MongoDB',
-      'Oracle PL/SQL',
-      'Kong Gateway',
-      'Docker',
-    ],
+    tech: ['NestJS', 'Microservices', 'Kafka (Saga)', 'Redis Cluster', 'Elasticsearch', 'PostgreSQL', 'MongoDB', 'Oracle PL/SQL', 'Kong Gateway', 'Docker'],
   },
   {
     id: 'acanet',
@@ -299,17 +198,7 @@ export const PROJECTS = [
       'Implemented idempotent Bull/Redis queues for batched token payouts and anti-sybil checks, streaming live claim status over WebSockets.',
       'Wrote and deployed Solidity (BNB Chain) and Move (Aptos/Movement) smart contracts using Merkle proofs to keep claim gas costs low.',
     ],
-    tech: [
-      'NestJS',
-      'Next.js',
-      'Solidity',
-      'Move (Aptos)',
-      'PostgreSQL',
-      'OpenSearch',
-      'Bull / Redis',
-      'WebSockets',
-      'AWS (EC2, ECR, S3)',
-    ],
+    tech: ['NestJS', 'Next.js', 'Solidity', 'Move (Aptos)', 'PostgreSQL', 'OpenSearch', 'Bull / Redis', 'WebSockets', 'AWS (EC2, ECR, S3)'],
   },
   {
     id: 'boffice',
@@ -325,16 +214,7 @@ export const PROJECTS = [
       'Built NestJS, MySQL, and Redis backend services for recruitment, attendance, and document workflows with WebSocket notifications.',
       'Set up Docker, Nginx, and GitLab CI/CD pipelines for automated Linux production deployments.',
     ],
-    tech: [
-      'NestJS',
-      'MySQL',
-      'Redis',
-      'WebSockets',
-      'React.js',
-      'Docker',
-      'Nginx',
-      'GitLab CI',
-    ],
+    tech: ['NestJS', 'MySQL', 'Redis', 'WebSockets', 'React.js', 'Docker', 'Nginx', 'GitLab CI'],
   },
   {
     id: 'bvote',
@@ -350,16 +230,7 @@ export const PROJECTS = [
       'Built an online shareholder voting platform on Node.js, Express, MongoDB, and React with RBAC and auditable ballot records.',
       'Added real-time vote tallying using Socket.io and Redis, deployed via Docker, Nginx, and GitLab Runner.',
     ],
-    tech: [
-      'Node.js',
-      'Express.js',
-      'MongoDB',
-      'React.js',
-      'Redux',
-      'Socket.io',
-      'Redis',
-      'Docker',
-    ],
+    tech: ['Node.js', 'Express.js', 'MongoDB', 'React.js', 'Redux', 'Socket.io', 'Redis', 'Docker'],
   },
 ];
 
@@ -377,20 +248,7 @@ export const EXPERIENCE = [
       'Secured third-party app backends using manifest permission grants, 60s HMAC-signed embed tickets, workspace RBAC, and cascading tenant deletion.',
       'Delivered NestJS and React/Next.js services on AWS and Docker for Japanese enterprise clients with OpenAPI contracts.',
     ],
-    tech: [
-      'NestJS (Fastify)',
-      'MCP',
-      'Qdrant',
-      'Vercel AI SDK',
-      'MongoDB',
-      'PostgreSQL',
-      'Redis',
-      'BullMQ',
-      'React.js',
-      'Next.js',
-      'Docker',
-      'AWS',
-    ],
+    tech: ['NestJS (Fastify)', 'MCP', 'Qdrant', 'Vercel AI SDK', 'MongoDB', 'PostgreSQL', 'Redis', 'BullMQ', 'React.js', 'Next.js', 'Docker', 'AWS'],
   },
   {
     id: 'igbsoft',
@@ -404,18 +262,7 @@ export const EXPERIENCE = [
       'Migrated job search from Apache Solr to Elasticsearch with real-time sync, cutting p95 search latency by ~35%.',
       'Added Redis Cluster caching and Kong rate limiting, offloading ~40% of repetitive reads from primary databases.',
     ],
-    tech: [
-      'NestJS',
-      'Microservices',
-      'Kafka (Saga)',
-      'Redis Cluster',
-      'Elasticsearch',
-      'PostgreSQL',
-      'MongoDB',
-      'Oracle PL/SQL',
-      'Kong Gateway',
-      'Docker',
-    ],
+    tech: ['NestJS', 'Microservices', 'Kafka (Saga)', 'Redis Cluster', 'Elasticsearch', 'PostgreSQL', 'MongoDB', 'Oracle PL/SQL', 'Kong Gateway', 'Docker'],
   },
   {
     id: 'dath',
@@ -428,17 +275,7 @@ export const EXPERIENCE = [
       'Implemented idempotent Bull/Redis payout queues with anti-sybil checks and live WebSocket claim updates.',
       'Wrote and deployed Solidity (BNB Chain) and Move (Aptos/Movement) smart contracts with Merkle-proof reward claims to lower gas costs.',
     ],
-    tech: [
-      'NestJS',
-      'Next.js',
-      'Solidity',
-      'Move (Aptos)',
-      'PostgreSQL',
-      'OpenSearch',
-      'Bull / Redis',
-      'AWS',
-      'GitHub Actions',
-    ],
+    tech: ['NestJS', 'Next.js', 'Solidity', 'Move (Aptos)', 'PostgreSQL', 'OpenSearch', 'Bull / Redis', 'AWS', 'GitHub Actions'],
   },
   {
     id: 'bytesoft',
@@ -451,18 +288,7 @@ export const EXPERIENCE = [
       'Developed Bvote, an online shareholder voting platform (Node.js, Express, MongoDB, React) with RBAC and live vote tallying via Socket.io + Redis.',
       'Maintained REST/GraphQL API docs and automated Linux deployments using Docker, Nginx, and GitLab CI/CD.',
     ],
-    tech: [
-      'NestJS',
-      'Node.js',
-      'MySQL',
-      'MongoDB',
-      'Redis',
-      'GraphQL',
-      'WebSockets',
-      'React.js',
-      'Docker',
-      'GitLab CI/CD',
-    ],
+    tech: ['NestJS', 'Node.js', 'MySQL', 'MongoDB', 'Redis', 'GraphQL', 'WebSockets', 'React.js', 'Docker', 'GitLab CI/CD'],
   },
 ];
 
