@@ -1,18 +1,11 @@
 name: Deploy to GitHub Pages
 
-# Publishes five versions side by side, with v5 as the default at the root:
-#   v5 (feature/professional-portfolio-v2) → https://hoainambeco.github.io/Hoai-Nam-portfolio/   (default)
-#   v1 (master)                            → https://hoainambeco.github.io/Hoai-Nam-portfolio/v1/
-#   v2 (feature/new-portfolio-3d)          → https://hoainambeco.github.io/Hoai-Nam-portfolio/v2/
-#   v3 (feature/professional-portfolio)    → https://hoainambeco.github.io/Hoai-Nam-portfolio/v3/
-#   v4 (feature/portfolio-v4)              → https://hoainambeco.github.io/Hoai-Nam-portfolio/v4/
-#   v5 (feature/professional-portfolio-v2) → https://hoainambeco.github.io/Hoai-Nam-portfolio/v5/
-# All five are rebuilt on every push, so this file must be identical on all five
-# branches — otherwise a push to a branch holding an older copy wipes a version.
+# Publishes the portfolio & CV PDFs from feature/professional-portfolio-v2
+# to https://hoainambeco.github.io/Hoai-Nam-portfolio/
 
 on:
   push:
-    branches: [master, feature/new-portfolio-3d, feature/professional-portfolio, feature/portfolio-v4, feature/professional-portfolio-v2]
+    branches: [feature/professional-portfolio-v2]
   workflow_dispatch:
 
 permissions:
@@ -23,101 +16,29 @@ concurrency:
   cancel-in-progress: false
 
 env:
-  V1_REF: master
-  V2_REF: feature/new-portfolio-3d
-  V3_REF: feature/professional-portfolio
-  V4_REF: feature/portfolio-v4
-  V5_REF: feature/professional-portfolio-v2
   BASE: /Hoai-Nam-portfolio/
 
 jobs:
   deploy:
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout v1
+      - name: Checkout
         uses: actions/checkout@v4
-        with:
-          ref: ${{ env.V1_REF }}
-          path: v1
-
-      - name: Checkout v2
-        uses: actions/checkout@v4
-        with:
-          ref: ${{ env.V2_REF }}
-          path: v2
-
-      - name: Checkout v3
-        uses: actions/checkout@v4
-        with:
-          ref: ${{ env.V3_REF }}
-          path: v3
-
-      - name: Checkout v4
-        uses: actions/checkout@v4
-        with:
-          ref: ${{ env.V4_REF }}
-          path: v4
-
-      - name: Checkout v5
-        uses: actions/checkout@v4
-        with:
-          ref: ${{ env.V5_REF }}
-          path: v5
 
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
           node-version: '20'
           cache: 'npm'
-          cache-dependency-path: |
-            v1/package-lock.json
-            v2/package-lock.json
-            v3/package-lock.json
-            v4/package-lock.json
-            v5/package-lock.json
 
-      # The root build empties site/, so it must run before the subfolders.
-      - name: Build v5 → / (default)
-        working-directory: v5
-        run: |
-          npm ci
-          npx vite build --base="$BASE" --outDir ../site --emptyOutDir
+      - name: Install dependencies
+        run: npm ci
 
-      - name: Build v5 → /v5/
-        working-directory: v5
-        run: npx vite build --base="${BASE}v5/" --outDir ../site/v5 --emptyOutDir
-
-      - name: Build v3 → /v3/
-        working-directory: v3
-        run: |
-          npm ci
-          npx vite build --base="${BASE}v3/" --outDir ../site/v3 --emptyOutDir
-
-      - name: Build v1 → /v1/
-        working-directory: v1
-        run: |
-          npm ci
-          npx vite build --base="${BASE}v1/" --outDir ../site/v1 --emptyOutDir
-
-      - name: Build v2 → /v2/
-        working-directory: v2
-        run: |
-          npm ci
-          npx vite build --base="${BASE}v2/" --outDir ../site/v2 --emptyOutDir
-
-      # v4 is Next.js (static export to out/). BASE_PATH has no trailing slash.
-      - name: Build v4 → /v4/
-        working-directory: v4
-        env:
-          BASE_PATH: ${{ env.BASE }}v4
-          NEXT_TELEMETRY_DISABLED: '1'
-        run: |
-          npm ci
-          npx next build
-          rm -rf ../site/v4 && mkdir -p ../site/v4 && cp -r out/. ../site/v4/
+      - name: Build portfolio & CV PDFs
+        run: npx vite build --base="$BASE" --outDir dist --emptyOutDir
 
       - name: Deploy to GitHub Pages
         uses: peaceiris/actions-gh-pages@v4
         with:
           github_token: ${{ secrets.GITHUB_TOKEN }}
-          publish_dir: ./site
+          publish_dir: ./dist

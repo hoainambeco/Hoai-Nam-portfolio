@@ -24,7 +24,7 @@ End-to-end engineering ownership bridging high-throughput distributed systems (N
 - **Dual-surface delivery:** Main portfolio (`index.html`) for interactive reading and architecture inspection, paired with standalone print-first CV pages (`/cv.html`, `/cv-vi.html`) exported to tagged 2-page A4 PDFs via headless Chromium (`cv-pdf-plugin.js`) on every `vite build`.
 - **Bilingual workflow:** `EN` and `VI` language switching persisted in `localStorage` (`portfolio-pro:lang`), synced with `?lang=en|vi` query parameters and `<html lang>`.
 - **Theme preference:** Light by default with dark mode support, persisted in `localStorage` (`portfolio-pro:theme`) and applied before first paint in `index.html`.
-- **Multi-version deployment:** Published via `.github/workflows/deploy.yml` to GitHub Pages, with `feature/professional-portfolio` served at both root `/` and `/v3/` alongside `v1`, `v2`, and `v4`.
+- **Deployment:** Published via `.github/workflows/deploy.yml` from `feature/professional-portfolio-v2` to GitHub Pages (`gh-pages`).
 
 ## Capabilities and Constraints
 

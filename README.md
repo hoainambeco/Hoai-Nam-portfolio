@@ -2,15 +2,7 @@
 
 Bilingual (`EN` / `VI`) single-page engineering portfolio and print-first 2-page A4 CV for **Nguyen Hoai Nam — Software & AI Platform Engineer**.
 
-This is the `feature/professional-portfolio` branch, published as the **default root site** and at `/v3/`.
-
-| Version       | Branch                           | URL                                                   |
-| ------------- | -------------------------------- | ----------------------------------------------------- |
-| Default (v3)  | `feature/professional-portfolio` | <https://hoainambeco.github.io/Hoai-Nam-portfolio/>    |
-| v1            | `master` (code editor)           | <https://hoainambeco.github.io/Hoai-Nam-portfolio/v1/> |
-| v2            | `feature/new-portfolio-3d`       | <https://hoainambeco.github.io/Hoai-Nam-portfolio/v2/> |
-| v3            | `feature/professional-portfolio` | <https://hoainambeco.github.io/Hoai-Nam-portfolio/v3/> |
-| v4            | `feature/portfolio-v4`           | <https://hoainambeco.github.io/Hoai-Nam-portfolio/v4/> |
+This is the `feature/professional-portfolio-v2` branch, published at <https://hoainambeco.github.io/Hoai-Nam-portfolio/>.
 
 ## Stack
 
@@ -59,4 +51,4 @@ Edit `src/data/profile.js` (and `src/data/profile.vi.js` for Vietnamese) to upda
 
 ## Deploy
 
-Pushing to `master`, `feature/new-portfolio-3d`, `feature/professional-portfolio`, or `feature/portfolio-v4` triggers `.github/workflows/deploy.yml`, which builds all four versions side-by-side (with `v3` at `/` and `/v3/`) and publishes to `gh-pages`. Keep `.github/workflows/deploy.yml` identical across all four branches.
+Pushing to `feature/professional-portfolio-v2` triggers `.github/workflows/deploy.yml`, which builds the portfolio and EN/VI CV PDFs and publishes `./dist` to `gh-pages`.
